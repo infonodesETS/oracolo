@@ -812,7 +812,9 @@ a { color: inherit; }
   border-bottom: 3px double var(--scuro);
   text-align: center;
 }
-.gazzetta__testata .capitolo__numero { margin-bottom: -.15em; }
+/* il numero del capitolo e l'occhiello si sovrappongono come negli altri
+   capitoli: la scritta verde passa sopra al numero romano (vale il
+   margine negativo di .capitolo__numero, qui non si corregge) */
 .gazzetta__testata .occhiello { margin-bottom: 1.2rem; }
 .gazzetta__testata h2 {
   font-family: var(--serif); font-weight: 600;
