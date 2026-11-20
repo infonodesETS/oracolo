@@ -759,10 +759,10 @@ function sezionePlaceholder(id, meta) {
     carte.forEach((c) => stato.perNumero.set(c.n, c));
 
     sezioneSondaggio(sondaggio);
-    // Vera Sicurezza resta chiusa dietro il messaggio "abbi pazienza" finché
-    // il decreto è in consultazione fra le organizzazioni (si legge solo da
-    // decreto.html). Per aprirla si rimette sezioneDecreto(decreto).
-    sezionePlaceholder('vera-sicurezza', decreto.meta);
+    // Vera Sicurezza è tornata visibile il 20/11/2026, con i dieci articoli:
+    // la consultazione fra le organizzazioni si è chiusa a fine ottobre.
+    // La pagina decreto.html resta, e legge lo stesso data/decreto.json.
+    sezioneDecreto(decreto);
     // Voci è tornata visibile il 05/11/2026, con le prime due testimonianze.
     sezioneVoci(voci);
     sezioneMazzo(carte);

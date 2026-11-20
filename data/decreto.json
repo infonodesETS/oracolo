@@ -1,12 +1,12 @@
 {
-  "_nota": "Struttura e testi presi dal documento di lavoro di Davide (Doc Google 1CSUmFSaan5...). Riallineato al Doc il 15/10/2026 (art. 1 comma 3.1 Osservatorio, art. 2 comma 4, art. 4 comma 1, art. 5 comma 5, rubrica art. 7). Aggiornato il 26/08/2026: il decreto è passato da 11 a 8 articoli. I testi sono BOZZE non ancora revisionate dal team: finché 'placeholder' è true, in pagina compare il bollino 'dati provvisori'. Il campo 'risponde' serve a indicare quale norma securitaria vera l'articolo ribalta: quando è null non compare nulla. Le 'chiose' sono proposte, da riscrivere liberamente.",
+  "_nota": "20/11/2026: aggiunti nel Capo I gli articoli 5 (obiezione di coscienza) e 6 (lavoro e diritti sindacali), dopo la consultazione con le altre organizzazioni; gli articoli successivi sono slittati di due e i rinvii interni sono stati aggiornati. Struttura e testi presi dal documento di lavoro di Davide (Doc Google 1CSUmFSaan5...). Riallineato al Doc il 15/10/2026 (art. 1 comma 3.1 Osservatorio, art. 2 comma 4, art. 4 comma 1, art. 5 comma 5, rubrica art. 7). Aggiornato il 26/08/2026: il decreto è passato da 11 a 8 articoli. I testi sono BOZZE non ancora revisionate dal team: finché 'placeholder' è true, in pagina compare il bollino 'dati provvisori'. Il campo 'risponde' serve a indicare quale norma securitaria vera l'articolo ribalta: quando è null non compare nulla. Le 'chiose' sono proposte, da riscrivere liberamente.",
   "placeholder": true,
   "meta": {
     "occhiello": "La sicurezza che vogliamo",
     "gazzetta": "Gazzetta Ufficiale dell'Oracolo · Serie Generale · Anno che verrà",
     "titolo": "Disposizioni urgenti in materia di sicurezza dell'informazione e della partecipazione democratica",
     "sottotitolo": "Un decreto che ancora non esiste, scritto per chi vuole continuare a (r)esistere",
-    "sommario": "Da troppi anni «sicurezza» è la parola magica con cui si approvano leggi e decreti per restringere lo spazio del dissenso. Abbiamo quindi deciso di prendere quella stessa parola e ridarle senso. Trovate di seguito otto articoli di legge per proteggere chi informa e chi protesta, invece di punirlo. Non è satira. È un elenco di cose che si potrebbero fare domani mattina, se solo si volesse creare davvero maggiore sicurezza.",
+    "sommario": "Da troppi anni «sicurezza» è la parola magica con cui si approvano leggi e decreti per restringere lo spazio del dissenso. Abbiamo quindi deciso di prendere quella stessa parola e ridarle senso. Trovate di seguito dieci articoli di legge per proteggere chi informa e chi protesta, invece di punirlo. Non è satira. È un elenco di cose che si potrebbero fare domani mattina, se solo si volesse creare davvero maggiore sicurezza.",
     "avvertenza": "Questo decreto non esiste e non è mai stato depositato in Parlamento. È un documento di immaginazione politica prodotto da info.nodes. Nulla vieta però di portarcelo in Parlamento, per riscrivere il futuro di questo Paese."
   },
   "_nota_appelli": "Finché 'dove' è null il pulsante compare ma non porta da nessuna parte, e sotto si legge «collegamento ancora da definire». Per attivarli servono un indirizzo email (primo) e l'URL del modulo (secondo).",
@@ -95,6 +95,31 @@
           "risponde": null,
           "carta": 4,
           "chiosa": "La Slapp — L'Imperatore. Si difende con lo scudo delle regole che è lui stesso a scrivere. Questo articolo gli toglie lo scudo di mano."
+        },
+        {
+          "n": 5,
+          "rubrica": "Misure per la tutela del diritto all'obiezione di coscienza",
+          "testo": [
+            "La [legge 23 agosto 2004, n. 226](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-08-23;226) ha disposto la sospensione, e non l'abolizione, delle chiamate al servizio militare di leva. L'articolo 10, paragrafo 2, della [Carta dei diritti fondamentali dell'Unione europea](https://fra.europa.eu/it/eu-charter/article/10-liberta-di-pensiero-di-coscienza-e-di-religione) riconosce il diritto all'obiezione di coscienza secondo le leggi nazionali che ne disciplinano l'esercizio, e la Corte europea dei diritti dell'uomo, con la sentenza della Grande Camera [Bayatyan contro Armenia](https://www.echr.coe.int/documents/d/echr/FS_Conscientious_objection_ENG) del 7 luglio 2011, lo ha ricondotto alla libertà di coscienza tutelata dall'articolo 9 della Convenzione. In Germania l'articolo 4, comma 3, della [Legge fondamentale](https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html) stabilisce che nessuno può essere costretto contro la propria coscienza al servizio militare armato, e l'articolo 12a ne fa discendere il servizio sostitutivo; nei Paesi Bassi l'articolo 99 della [Costituzione](https://www.government.nl/documents/reports/2019/02/28/the-constitution-of-the-kingdom-of-the-netherlands) demanda alla legge l'esenzione dal servizio militare per gravi obiezioni di coscienza. Nell'ordinamento italiano una garanzia di rango costituzionale corrispondente non esiste.",
+            "In superamento della sospensione di cui al comma 1, il servizio militare di leva è definitivamente abolito e se ne dispone l'incompatibilità costituzionale con modifica dell'articolo 11 della Costituzione.",
+            "In caso di stato di guerra, deliberato secondo i dettami dell'articolo 78 della Costituzione, o di necessità di aumento del numero delle forze armate, è automaticamente ripristinato il diritto all'obiezione di coscienza stabilito con la [legge 8 luglio 1998, n. 230](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-07-08;230), e con esso il servizio civile sostitutivo."
+          ],
+          "risponde": "una «sospensione» della leva che dura da vent'anni senza mai diventare abolizione, e un diritto all'obiezione di coscienza che resta legge ordinaria, revocabile in ogni momento.",
+          "carta": 20,
+          "chiosa": "La Rivolta — Il Giudizio. È il gesto di chi, dopo una vita di ordini, a un certo punto dice no. Qui quel no ha una legge che lo protegge."
+        },
+        {
+          "n": 6,
+          "rubrica": "Misure per la tutela del lavoro e dei diritti sindacali",
+          "testo": [
+            "Con le sentenze [Matelly contro Francia e ADEFDROMIL contro Francia](https://www.echr.coe.int/documents/d/echr/FS_Trade_union_ENG), entrambe del 2 ottobre 2014, la Corte europea dei diritti dell'uomo ha accertato che il divieto assoluto di costituire sindacati nelle forze armate viola l'articolo 11 della Convenzione. In Italia il divieto è caduto solo con la [sentenza n. 120 del 2018](https://www.cortecostituzionale.it/scheda-pronuncia/2018/120) della Corte costituzionale, che ha dichiarato illegittimo l'articolo 1475, comma 2, del codice dell'ordinamento militare nella parte in cui vietava ai militari di costituire associazioni professionali a carattere sindacale, confermando però l'esclusione del diritto di sciopero. Nel lavoro collegato all'industria bellica, l'ordinamento non riconosce alcuna forma di obiezione di coscienza.",
+            "È riconosciuto il diritto all'obiezione di coscienza in ogni settore lavorativo in interazione diretta o indiretta con l'industria bellica, in conformità con l'articolo 40 della Costituzione.",
+            "Il diritto di sciopero, anche quando di natura economico-politica, non è comprimibile dalla disciplina in materia di gestione delle manifestazioni pubbliche.",
+            "È riconosciuto il diritto allo sciopero per le categorie di pubblica sicurezza quali forze di polizia ed esercito, i cui diritti professionali sono equiparati a quelli di altre categorie."
+          ],
+          "risponde": "l'articolo 1475 del codice dell'ordinamento militare, che fino al 2018 vietava ai militari perfino di associarsi, e i divieti di sciopero che separano chi indossa una divisa da ogni altro lavoratore.",
+          "carta": 17,
+          "chiosa": "Lo Sciopero — Le Stelle. Si impara a seguirne le indicazioni: è il diritto che riequilibra la bilancia fra chi lavora e chi possiede."
         }
       ]
     },
@@ -103,7 +128,7 @@
       "titolo": "Protezione dei cittadini da strumenti di sorveglianza e controllo",
       "articoli": [
         {
-          "n": 5,
+          "n": 7,
           "rubrica": "Misure per la prevenzione delle forme di sorveglianza illecita e tutela della riservatezza delle comunicazioni degli attivisti",
           "testo": [
             "L'articolo 4 del [regolamento (UE) 2024/1083 del Parlamento europeo e del Consiglio](https://eur-lex.europa.eu/legal-content/IT/TXT/PDF/?uri=OJ:L_202401083), dell'11 aprile 2024, applicabile dall'8 agosto 2025, vieta l'impiego di programmi di sorveglianza nei confronti dei giornalisti e delle loro fonti, salvo che ricorrano casi tassativamente previsti e previa autorizzazione giudiziaria motivata. Con relazione approvata il 4 giugno 2025 e trasmessa ai Presidenti del Senato della Repubblica e della Camera dei deputati, il Comitato parlamentare per la sicurezza della Repubblica ha riferito dell'impiego del programma di sorveglianza «Graphite» nei confronti di cittadini italiani impegnati in attività di soccorso in mare e di tutela dei diritti umani. Sul medesimo caso proseguono le indagini delle procure della Repubblica di Roma e di Napoli.",
@@ -111,7 +136,7 @@
             "La produzione, l'importazione, la vendita, la cessione a qualsiasi titolo e l'impiego dei programmi di cui al comma 2 da parte di soggetti diversi dalle autorità autorizzate ai sensi del medesimo comma sono puniti con la reclusione non inferiore a due anni. Le autorità che ne fanno uso tengono un registro dei contratti di fornitura, accessibile all'autorità giudiziaria e all'organo di controllo parlamentare competente.",
             "I dati acquisiti in violazione del comma 2 non possono essere utilizzati in alcun procedimento e sono distrutti entro trenta giorni dall'accertamento della violazione, con verbale trasmesso all'autorità giudiziaria e alla persona interessata.",
             "La persona sottoposta alle misure di cui al comma 2 ne è informata al più tardi dodici mesi dopo la cessazione della misura. La notifica indica l'autorità che ha disposto la misura, il periodo di applicazione e il provvedimento che l'ha autorizzata. Il differimento della notifica è disposto con provvedimento motivato dell'autorità giudiziaria, per periodi non superiori a sei mesi, quando la comunicazione possa pregiudicare indagini in corso o l'incolumità di persone. L'omessa notifica comporta l'inutilizzabilità dei dati acquisiti. Il soggetto di sorveglianza riceve, insieme alla notifica, l'elenco dei dati personali trattati nell'esecuzione delle attività di sorveglianza, in ottemperanza agli obblighi contenuti nel GDPR e nella direttiva (UE) 2016/680 relativa alla protezione delle persone fisiche con riguardo al trattamento dei dati personali da parte delle autorità.\nLa normativa si applica anche alle attività delle agenzie di sicurezza nazionale.",
-            "In attuazione della raccomandazione del Parlamento europeo del 15 giugno 2023, che ha rilevato la necessità di strumenti tecnici indipendenti di accertamento delle sorveglianze illecite, chiunque abbia fondato motivo di ritenere di essere stato sottoposto alle misure di cui al comma 2 può chiedere l'analisi tecnica dei propri dispositivi al laboratorio di cui all'articolo 8. L'analisi è gratuita per il richiedente. Gli esiti sono comunicati all'interessato e, ove emergano violazioni, all'autorità giudiziaria e al Presidio di cui all'articolo 1 quando riguardino giornalisti.",
+            "In attuazione della raccomandazione del Parlamento europeo del 15 giugno 2023, che ha rilevato la necessità di strumenti tecnici indipendenti di accertamento delle sorveglianze illecite, chiunque abbia fondato motivo di ritenere di essere stato sottoposto alle misure di cui al comma 2 può chiedere l'analisi tecnica dei propri dispositivi al laboratorio di cui all'articolo 10. L'analisi è gratuita per il richiedente. Gli esiti sono comunicati all'interessato e, ove emergano violazioni, all'autorità giudiziaria e al Presidio di cui all'articolo 1 quando riguardino giornalisti.",
             "Entro il 31 marzo di ogni anno il Governo trasmette alle Camere una relazione contenente il numero delle autorizzazioni richieste, concesse e negate ai sensi del comma 2, la durata media delle misure, il numero delle notifiche effettuate e differite e il numero delle violazioni accertate. La relazione non contiene elementi idonei a identificare le persone sottoposte alle misure né a pregiudicare le indagini in corso."
           ],
           "risponde": null,
@@ -119,7 +144,7 @@
           "chiosa": "Lo Spyware — La Papessa. Sa leggere dentro le persone, e finora ha aiutato quasi sempre i potenti a capire i deboli. Quasi mai il contrario."
         },
         {
-          "n": 6,
+          "n": 8,
           "rubrica": "Divieto di installazione e impiego di sistemi di riconoscimento biometrico e di identificazione facciale in tempo reale in aree pubbliche o aperte al pubblico",
           "testo": [
             "L'articolo 5 del [regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio](https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=it), del 13 giugno 2024, applicabile dal 2 febbraio 2025, vieta l'uso di sistemi di identificazione biometrica remota in tempo reale in spazi accessibili al pubblico a fini di attività di contrasto, salvo casi tassativamente previsti e previa autorizzazione di un'autorità giudiziaria o amministrativa indipendente. Nell'ordinamento italiano l'installazione e l'utilizzo di tali sistemi sono sospesi, in via temporanea e reiteratamente prorogata, dall'anno 2021.",
@@ -141,7 +166,7 @@
       "titolo": "Sostenibilità economica e riconoscimento del ruolo del giornalismo e dell'attivismo nell'ordinamento democratico",
       "articoli": [
         {
-          "n": 7,
+          "n": 9,
           "rubrica": "Revisione dei criteri di accesso e ripartizione del Fondo unico per il pluralismo e l'innovazione digitale dell'informazione e dell'editoria",
           "testo": [
             "Le risorse del [Fondo unico per il pluralismo e l'innovazione digitale dell'informazione e dell'editoria](https://www.informazioneeditoria.gov.it/it/il-sostegno-alleditoria-nei-principali-paesi-deuropa/italia/), di cui all'articolo 1 della legge 26 ottobre 2016, n. 198, determinate per l'anno 2025 sono state pari a 202.079.452 euro, destinate secondo i criteri contenuti nel [decreto legislativo 15 maggio 2017, n. 70](https://www.gazzettaufficiale.it/eli/id/2017/05/29/17G00083/sg).",
@@ -156,13 +181,13 @@
           "chiosa": "Il Precariato — La Torre. Il vento nuovo spazza via le vesti vecchie, e poi ci si ritrova nudi. Tranne i potenti."
         },
         {
-          "n": 8,
+          "n": 10,
           "rubrica": "Misure di sostegno agli enti indipendenti per l'analisi forense e per la formazione di giornalisti e attivisti alla sicurezza digitale",
           "testo": [
             "L'accertamento tecnico delle infezioni da programmi di sorveglianza e la formazione alla sicurezza digitale delle persone esposte sono oggi assicurati in via prevalente da organizzazioni non governative e da centri di ricerca universitari stranieri, a titolo gratuito e in assenza di sostegno pubblico. Con la raccomandazione del 15 giugno 2023 il Parlamento europeo ha rilevato la necessità di dotarsi di capacità tecniche indipendenti di accertamento.",
             "A decorrere dall'anno successivo a quello di entrata in vigore del presente decreto è stanziata annualmente una somma non inferiore a 5.000.000 di euro destinata a sostenere uno o più enti indipendenti per l'istituzione e il funzionamento di un laboratorio di analisi forense dei dispositivi elettronici e per l'organizzazione di attività formative gratuite in materia di protezione dai rischi digitali.",
             "Possono accedere alle risorse di cui al comma 2, mediante procedura pubblica di selezione:\na) le università pubbliche e gli enti pubblici di ricerca;\nb) le organizzazioni non lucrative di utilità sociale, le associazioni di promozione sociale e gli altri enti del Terzo settore che documentino esperienza in materia di diritti digitali, sicurezza informatica o libertà di informazione;\nc) i consorzi e i raggruppamenti costituiti fra due o più dei soggetti di cui alle lettere a) e b).",
-            "Gli enti selezionati assicurano:\na) l'analisi forense gratuita dei dispositivi, su richiesta di chi abbia fondato motivo di ritenersi sottoposto a sorveglianza illecita, secondo l'articolo 5, comma 6;\nb) corsi gratuiti, in presenza e a distanza, rivolti a giornalisti, operatori dell'informazione, difensori dei diritti umani e persone impegnate in attività di partecipazione democratica, in materia di protezione delle comunicazioni, delle fonti e dei dati;\nc) la pubblicazione annuale di un rapporto sulle attività svolte e sulle minacce rilevate, in forma aggregata e nel rispetto della riservatezza delle persone assistite.",
+            "Gli enti selezionati assicurano:\na) l'analisi forense gratuita dei dispositivi, su richiesta di chi abbia fondato motivo di ritenersi sottoposto a sorveglianza illecita, secondo l'articolo 7, comma 6;\nb) corsi gratuiti, in presenza e a distanza, rivolti a giornalisti, operatori dell'informazione, difensori dei diritti umani e persone impegnate in attività di partecipazione democratica, in materia di protezione delle comunicazioni, delle fonti e dei dati;\nc) la pubblicazione annuale di un rapporto sulle attività svolte e sulle minacce rilevate, in forma aggregata e nel rispetto della riservatezza delle persone assistite.",
             "Gli enti selezionati non sono sottoposti a direzione, vigilanza o controllo delle autorità di pubblica sicurezza né dei servizi di informazione per la sicurezza della Repubblica. Non possono accedere alle risorse di cui al comma 2 i soggetti che, nei tre anni precedenti, abbiano fornito programmi o servizi di sorveglianza ad autorità pubbliche o a soggetti privati.",
             "Con decreto del Ministro dell'università e della ricerca, di concerto con il Ministro della giustizia, da adottare entro novanta giorni dalla data di entrata in vigore del presente decreto, sono stabiliti i criteri della procedura di selezione, la durata delle convenzioni e le modalità di rendicontazione."
           ],
