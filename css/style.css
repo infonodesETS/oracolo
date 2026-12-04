@@ -589,8 +589,15 @@ a { color: inherit; }
    margine: lasciare anche questo faceva due schermate di nero in fila.
    Dal 06/12/2026 sta dentro allo scrollytelling invece che appeso alla
    sezione, cosi' parte dalla stessa riga verticale del titolo del grafico:
-   prima sporgeva a sinistra di tutto il resto. */
-.sottosezione__vaia--chiusura { margin-bottom: 0; padding-top: 2rem; }
+   prima sporgeva a sinistra di tutto il resto.
+   Niente filo orizzontale sopra e niente stacco: il tasto non chiude un
+   discorso, continua quello del grafico — «eccone tre, le altre sono di
+   la'» — e una riga in mezzo lo faceva sembrare un'altra cosa. */
+.sottosezione__vaia--chiusura {
+  margin-bottom: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* pulsante in coda a ogni parte */
 .sottosezione__vaia {
