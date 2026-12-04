@@ -1,21 +1,28 @@
 /* ============================================================
-   CONDIVIDI — i tre modi per far girare il decreto
+   CONDIVIDI — i quattro modi per far girare il decreto
    ============================================================
 
    Un blocco solo, usato sia dalla home (sezione III) sia dalla pagina
    decreto.html. Sta in un file a parte perché le due pagine hanno script
    diversi e questo pezzo deve essere identico in tutte e due.
 
-   I tre pulsanti:
+   I quattro pulsanti:
      1. il PDF impaginato come un decreto, da scaricare e stampare;
      2. una mail già scritta, con il link dentro;
      3. la condivisione: sul telefono apre il menu di sistema (WhatsApp,
         Telegram, Signal, qualunque cosa ci sia installata), sul computer
-        copia il link negli appunti.
+        copia il link negli appunti;
+     4. Instagram: le due immagini gia' pronte, storia e post.
 
    Niente pulsanti dei social: quelli caricano codice di Facebook e X dentro
    la pagina, e su un sito che parla di sorveglianza è una contraddizione.
    La condivisione nativa fa la stessa cosa senza mandare dati a nessuno.
+
+   Su Instagram, poi, un pulsante che «pubblica» non può esistere: Instagram
+   non lo permette a nessun sito, e chi lo promette sta chiedendo la password.
+   L'unica cosa vera che si può fare è dare l'immagine già pronta: sul
+   telefono finisce diritta nel menu di condivisione, sul computer si
+   scarica e si carica dopo.
    ============================================================ */
 
 (function (globale) {
@@ -134,6 +141,81 @@
     return b;
   }
 
+  /* ---- 4. Instagram ---- */
+
+  function nomeDi(url) {
+    return url.split('/').pop().split('?')[0] || 'immagine.png';
+  }
+
+  function scarica(url) {
+    const a = el('a');
+    a.href = url;
+    a.download = nomeDi(url);
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  /* Per passare un'immagine al menu di condivisione del telefono non basta
+     il suo indirizzo: serve il file vero, quindi va prima scaricato. */
+  async function fileDa(url) {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('immagine non raggiungibile');
+    const b = await r.blob();
+    return new File([b], nomeDi(url), { type: b.type || 'image/png' });
+  }
+
+  function voceInstagram(c) {
+    const ig = c.instagram;
+    if (!ig || !ig.storia) return null;
+    const immagini = [ig.storia, ig.post].filter(Boolean);
+
+    const b = el('button', 'condividi__voce');
+    b.type = 'button';
+    b.append(tasto('condividi__tasto--instagram',
+                   c.etichette.instagram, c.note.instagram));
+    const avviso = el('span', 'condividi__fatto');
+    avviso.setAttribute('aria-live', 'polite');
+    b.append(avviso);
+
+    function fatto(testo) {
+      avviso.textContent = testo;
+      b.classList.add('condividi__voce--fatto');
+      setTimeout(() => {
+        avviso.textContent = '';
+        b.classList.remove('condividi__voce--fatto');
+      }, 3200);
+    }
+
+    /* Due file scaricati nello stesso istante: qualche browser ferma il
+       secondo credendo sia una finestra non voluta. Mezzo secondo basta. */
+    function scaricaTutte() {
+      immagini.forEach((u, i) => setTimeout(() => scarica(u), i * 500));
+      fatto(immagini.length > 1
+        ? 'Due immagini scaricate: storia e post'
+        : 'Immagine scaricata');
+    }
+
+    b.addEventListener('click', async () => {
+      try {
+        const files = await Promise.all(immagini.map(fileDa));
+        if (navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({
+            files,
+            text: (c.social && c.social.testo) || '',
+          });
+          return;
+        }
+      } catch (err) {
+        // L'utente ha chiuso il menu: non e' un errore, non si dice nulla.
+        if (err && err.name === 'AbortError') return;
+        // Qualunque altro intoppo (rete, permessi): si scarica e basta.
+      }
+      scaricaTutte();
+    });
+    return b;
+  }
+
   /* ---- il blocco intero ---- */
   function blocco(c) {
     if (!c || !c.pdf) return null;
@@ -142,6 +224,9 @@
     if (c.testo) s.append(el('p', 'condividi__intro', c.testo));
     const griglia = el('div', 'condividi__voci');
     griglia.append(voceScarica(c), voceEmail(c), voceCondividi(c));
+    // Instagram compare solo se in data/decreto.json ci sono le immagini
+    const ig = voceInstagram(c);
+    if (ig) griglia.append(ig);
     s.append(griglia);
     return s;
   }

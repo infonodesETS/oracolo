@@ -138,6 +138,12 @@ a { color: inherit; }
   margin: 0 0 1.4rem;
 }
 .capitolo--carta .occhiello { color: var(--verde-carta); }
+/* Su schermo largo il titoletto verde cresce di 4px (.8rem = 12.8px → 16.8px):
+   apre la sezione e a 12.8px si perdeva. Sul telefono resta com'era: la
+   riga e' gia' stretta, e le maiuscole distanziate ci andrebbero a capo. */
+@media (min-width: 761px) {
+  .occhiello { font-size: 1.05rem; }
+}
 
 .titolo-grosso {
   font-family: var(--display);
@@ -195,6 +201,18 @@ a { color: inherit; }
 .capitolo--carta .btn:hover, .pagina-carta .btn:hover {
   background: transparent; color: var(--verde-carta);
 }
+
+/* Il «+» che apre il resto della visione. E' un tasto fra gli altri — fondo
+   nero, cornice verde — ma quadrato, perche' dentro c'e' un segno solo e con
+   l'imbottitura normale sarebbe diventato un rettangolo lungo. */
+.visione__piu {
+  margin-top: 1.8rem;
+  padding: 0;
+  width: 2.9rem; height: 2.9rem;
+  font-size: 1.25rem; line-height: 1;
+  display: grid; place-items: center;
+}
+.visione__oltre > p:first-child { margin-top: 0; }
 
 /* ---------- barra di avanzamento ---------- */
 
@@ -423,6 +441,10 @@ a { color: inherit; }
    ============================================================ */
 
 .capitolo { position: relative; padding: clamp(5rem, 12vh, 9rem) 0; }
+/* «Voci» sale verso i dati: fra il tasto «Vedi tutte le risposte» e il
+   titolo del capitolo nuovo c'erano quasi due schermate vuote. Il filo di
+   separazione resta, lo stacco lo fa quello. */
+#voci { padding-top: clamp(2.5rem, 6vh, 4.5rem); }
 .capitolo--carta { background: var(--carta); color: var(--scuro); }
 .capitolo--scuro { border-top: 1px solid var(--l10); }
 
@@ -508,6 +530,16 @@ a { color: inherit; }
 }
 .sottosezione__testo { margin: 0; color: var(--bianco-2); font-size: 1.1rem; }
 
+/* In home il titolo della parte sta nella colonna di sinistra, insieme al
+   grafico sulla stessa riga. Prima si prendeva una fascia tutta sua e il
+   grafico cominciava una schermata piu' sotto: due schermate per dire una
+   cosa sola. */
+.blocco--parte .sottosezione__titolo {
+  font-size: clamp(1.9rem, 1rem + 2.4vw, 3rem);
+  margin: 0 0 .9rem;
+}
+.blocco--parte .sottosezione__testo { font-size: 1rem; line-height: 1.45; }
+
 /* segnaposto sul fondo scuro: il grafico c'è, il commento no */
 .blocco__testo .in-attesa {
   font-family: var(--mono); font-size: .72rem;
@@ -537,6 +569,11 @@ a { color: inherit; }
   padding-inline: clamp(1.5rem, 4vw, 3rem);
 }
 .blocco--apertura { min-height: 0; padding: 0; }
+
+/* Il tasto che chiude il capitolo dei dati: sotto non c'è piu' un'altra
+   parte ma direttamente il capitolo seguente, che porta gia' il suo
+   margine. Lasciare anche questo faceva due schermate di nero in fila. */
+.sottosezione__vaia--chiusura { margin-bottom: 0; }
 
 /* pulsante in coda a ogni parte */
 .sottosezione__vaia {
@@ -935,9 +972,12 @@ a { color: inherit; }
   margin: 0 0 1.8rem; max-width: 58ch;
   font-size: 1.02rem; line-height: 1.5; color: var(--scuro-2);
 }
+/* Da tre voci a quattro (05/12/2026: si e' aggiunto Instagram). In fila
+   sarebbero quattro colonne strette e le note sotto le etichette
+   andrebbero a capo tre volte: meglio due per due. */
 .condividi__voci {
   display: grid; gap: 1rem;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 @media (max-width: 860px) { .condividi__voci { grid-template-columns: 1fr; } }
 

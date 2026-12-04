@@ -104,6 +104,35 @@ function ventaglio() {
    SEZIONE — sondaggio
    ============================================================ */
 
+/* Il «+» che apre il resto della visione, in apertura di sito.
+   Il blocco nel markup e' APERTO: se JavaScript non parte, o non parte in
+   tempo, il testo si legge lo stesso. E' questo codice a chiuderlo, e solo
+   dopo aver messo il tasto per riaprirlo: cosi' non si puo' arrivare a una
+   pagina con del testo nascosto e niente per tirarlo fuori. */
+function piuVisione() {
+  const oltre = document.getElementById('visione-oltre');
+  if (!oltre) return;
+
+  const tasto = el('button', 'btn btn--ghost visione__piu');
+  tasto.type = 'button';
+  tasto.setAttribute('aria-controls', 'visione-oltre');
+
+  const mostra = (aperto) => {
+    oltre.hidden = !aperto;
+    tasto.setAttribute('aria-expanded', String(aperto));
+    // il segno fa da etichetta, quindi il lettore di schermo ha bisogno
+    // di una frase vera al posto suo
+    tasto.setAttribute('aria-label',
+      aperto ? 'Chiudi il resto della nostra visione'
+             : 'Leggi il resto della nostra visione');
+    tasto.textContent = aperto ? '−' : '+';
+  };
+
+  oltre.after(tasto);
+  mostra(false);
+  tasto.addEventListener('click', () => mostra(oltre.hidden));
+}
+
 function sezioneSondaggio(d) {
   const s = document.getElementById('dati');
   const intro = el('div', 'capitolo__intro');
@@ -137,18 +166,24 @@ function sezioneSondaggio(d) {
   const domande = d.sezioni
     .flatMap((sez) => sez.blocchi).filter((b) => !b.soloInPagina).length;
 
-  // Un solo grafico per parte, quello che racconta la storia. Tutti gli altri
-  // stanno nella pagina dei dati, che è anche quella da cui si stampa il PDF
-  // dei risultati completi. Niente «Parte N» qui: in home le fasce sono
-  // un assaggio, e i numeri delle parti servono solo dentro la pagina dei
-  // dati, dove le parti ci sono tutte.
+  /* Un solo grafico per parte, quello che racconta la storia; tutti gli
+     altri stanno nella pagina dei dati, da cui si stampa anche il PDF dei
+     risultati completi.
+     Dal 05/12/2026 il titolo della parte non ha piu' una fascia sua: sta
+     nella colonna di sinistra, accanto al grafico, e il sottotitolo e' il
+     titolo del grafico stesso. Prima il titolo grande, il suo sommario e la
+     figura occupavano due schermate per dire una cosa sola, e il commento
+     del grafico ripeteva il titolo appena letto. */
   inPagina.forEach((sez) => {
-    scrolly.append(el('div', 'sottosezione',
-      `<h3 class="sottosezione__titolo">${esc(sez.titolo)}</h3>` +
-      `<p class="sottosezione__testo">${esc(sez.testo)}</p>`));
-
-    scrolly.append(bloccoGrande(perLaHome(
-      sez.blocchi.find((b) => b.evidenza) || sez.blocchi[0])));
+    const b = perLaHome(sez.blocchi.find((x) => x.evidenza) || sez.blocchi[0]);
+    const blocco = el('div', 'blocco blocco--parte');
+    blocco.append(
+      el('div', 'blocco__testo',
+        `<h3 class="sottosezione__titolo">${esc(sez.titolo)}</h3>` +
+        `<p class="sottosezione__testo">${esc(b.titolo)}</p>`),
+      el('div', 'blocco__figura'));
+    blocco.querySelector('.blocco__figura').append(costruisciGrafico(b));
+    scrolly.append(blocco);
 
     // Una parte può avere i suoi inviti; altrimenti non mette niente, perché
     // il rimando ai numeri completi è uno solo e chiude il capitolo.
@@ -776,6 +811,7 @@ function sezionePlaceholder(id, meta) {
   ventaglio();
   collegaScheda();
   leggiLinguaSalvata();
+  piuVisione();
 
   try {
     // preambolo.json non si scarica piu' qui: da quando «Il filo nero» non

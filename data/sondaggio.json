@@ -819,6 +819,7 @@
     {
       "id": "strategie",
       "numero": "3",
+      "inPagina": false,
       "titolo": "Strategie di resistenza",
       "testo": "Di che cosa avrebbero bisogno, che cosa pensano si debba fare — nelle loro parole, senza opzioni precompilate — e che cosa sanno già fare.",
       "blocchi": [

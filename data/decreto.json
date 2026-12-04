@@ -12,18 +12,20 @@
   "_nota_condividi": "Dal 04/12/2026 al posto dei due appelli (parlamentari / organizzazioni, mai collegati a nulla: restano nella storia del repository) ci sono tre modi per far girare il decreto. Il PDF lo produce 'materiali per stampa/genera-decreto-pdf.py' leggendo questo stesso file: va rigenerato ogni volta che cambiano gli articoli, altrimenti chi lo scarica legge una versione vecchia. Nel corpo della mail '{link}' viene sostituito con l'indirizzo della pagina.",
   "condividi": {
     "titolo": "Fallo girare",
-    "testo": "Un decreto che resta su una pagina non è un decreto, è un'opinione. Qui sotto tre modi per portarlo altrove: nelle mani di chi potrebbe depositarlo, nella posta di chi deve leggerlo, nelle chat dove si decide che cosa conta.",
+    "testo": "Un decreto che resta su una pagina non è un decreto, è un'opinione. Qui sotto quattro modi per portarlo altrove: nelle mani di chi potrebbe depositarlo, nella posta di chi deve leggerlo, nelle chat dove si decide che cosa conta e sui profili dove passa tutto il resto.",
     "pagina": "https://dissenso.infonodes.org/decreto.html",
     "pdf": "assets/decreto/DDL-Vera-Sicurezza.pdf",
     "etichette": {
       "pdf": "Scarica il PDF",
       "email": "Mandalo per email",
-      "social": "Condividi il link"
+      "social": "Condividi il link",
+      "instagram": "Per Instagram"
     },
     "note": {
       "pdf": "Dieci articoli impaginati come in Gazzetta Ufficiale, pronti da stampare",
       "email": "Apre il tuo programma di posta con il messaggio già scritto",
-      "social": "Sul telefono apre le app che hai; sul computer copia il link"
+      "social": "Sul telefono apre le app che hai; sul computer copia il link",
+      "instagram": "Due immagini pronte, storia e post: Instagram non si pubblica da un sito, le carichi tu"
     },
     "email": {
       "oggetto": "Un decreto sulla sicurezza, scritto al contrario",
@@ -32,6 +34,11 @@
     "social": {
       "titolo": "DDL Vera Sicurezza — Oracolo del Dissenso",
       "testo": "Dieci articoli di legge per proteggere chi informa e chi protesta, invece di punirlo. Un decreto che non esiste, scritto perché potrebbe."
+    },
+    "instagram": {
+      "_nota": "Le rigenera «materiali per stampa/genera-instagram.py» leggendo questo stesso file: se cambiano capi, articoli o commi, il conteggio sulle immagini cambia da solo.",
+      "storia": "assets/social/ddl-vera-sicurezza-storia.png",
+      "post": "assets/social/ddl-vera-sicurezza-post.png"
     }
   },
   "preambolo": {
