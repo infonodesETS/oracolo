@@ -277,7 +277,7 @@
                 "valore": 19
               },
               {
-                "etichetta": "Antimilitarsimo",
+                "etichetta": "Antimilitarismo",
                 "valore": 19
               },
               {
@@ -405,7 +405,7 @@
                 "valore": 56
               },
               {
-                "etichetta": "Slapp (querele temerarie)",
+                "etichetta": "SLAPP (querele temerarie)",
                 "valore": 40
               },
               {
@@ -455,7 +455,7 @@
                 ]
               },
               {
-                "etichetta": "Slapp (querele temerarie)",
+                "etichetta": "SLAPP (querele temerarie)",
                 "valori": [
                   63,
                   25
