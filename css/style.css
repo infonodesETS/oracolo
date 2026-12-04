@@ -1182,11 +1182,18 @@ video.video { object-fit: contain; }
   transition: background .18s, color .18s;
 }
 .video--esterno:hover .video__play { background: var(--verde); color: var(--nero); }
-.video__avviso {
-  position: relative;
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .08em;
-  color: var(--bianco-2); text-align: center; padding-inline: 1rem;
+/* Il titoletto che separa il documentario dalle inchieste. Dentro una
+   griglia un titolo va detto esplicitamente, altrimenti prende una colonna
+   e si mette in fila con le schede come se fosse una di loro. */
+.voci__stacco {
+  grid-column: 1 / -1;
+  margin: 1.6rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--l16);
+  font-family: var(--mono); font-size: .8rem; font-weight: 400;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--verde);
 }
+
 .pillola__durata {
   font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
   color: var(--verde);

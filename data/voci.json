@@ -4,10 +4,11 @@
   "meta": {
     "occhiello": "Voci di resistenza",
     "titolo": "Chi ha già pagato il prezzo",
-    "sommario": "Storie reali, raccolte in giro per l'Italia, di censura e sorveglianza. Un documentario, delle inchieste e delle analisi per capire meglio quello che succede a chi fa domande scomode e a chi non accetta di stare sempre dalla parte del potere."
+    "sommario": "Storie reali di censura e sorveglianza: un documentario e delle inchieste per capire meglio quello che succede a chi fa domande scomode e a chi non accetta di stare sempre dalla parte del potere.",
+    "inchieste": "Inchieste"
   },
   "documentario": {
-    "etichetta": "documentario completo",
+    "etichetta": "",
     "titolo": "Il potere che silenzia",
     "durata": "10:37",
     "video": {

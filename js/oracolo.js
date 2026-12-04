@@ -255,7 +255,9 @@ function commiArticolo(testo) {
   }).join('') + '</ol>';
 }
 
-/* Epigrafe e primi paragrafi del preambolo; il testo intero sta in una
+/* NON PIU' USATA dal 05/12/2026 (vedi sezioneDecreto): resta perche'
+   rimettere il preambolo in homepage sia questione di una riga.
+   Epigrafe e primi paragrafi del preambolo; il testo intero sta in una
    pagina sua, per non seppellire gli articoli sotto la ricostruzione
    storica. Quanti paragrafi mostrare lo dice meta.estratto. */
 function preamboloEsteso(p, pagina) {
@@ -299,10 +301,12 @@ function sezioneDecreto(d) {
 
   s.append(somm);
 
-  // il preambolo ha un testo lungo: qui l'apertura, il resto in una pagina sua
-  if (d.preambolo && d.preambolo.da && stato.preambolo) {
-    s.append(preamboloEsteso(stato.preambolo, d.preambolo.pagina));
-  }
+  /* 05/12/2026: il preambolo «Il filo nero» non apre piu' il capitolo. Stava
+     fra il sommario e gli articoli e rimandava a un'altra pagina proprio
+     mentre si stava per entrare nel decreto. Il testo non e' stato buttato:
+     vive per intero in preambolo.html. Per rimetterlo qui si ridanno a
+     `preambolo` le sue chiavi in data/decreto.json e si rimette la chiamata a
+     preamboloEsteso(), che e' ancora qui sopra. */
 
   /* Il «visto e considerato» e' stato tolto il 28/08/2026: dopo il filo nero
      si entra diritti negli articoli. */
@@ -388,14 +392,19 @@ function lettoreVideo(v, titolo) {
   const url = v.tipo === 'vimeo'
     ? `https://player.vimeo.com/video/${encodeURIComponent(v.id)}?autoplay=1`
     : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1`;
+  const dove = v.tipo === 'vimeo' ? 'Vimeo' : 'YouTube';
   const facciata = el('button', 'video video--esterno');
   facciata.type = 'button';
-  facciata.setAttribute('aria-label', `Guarda: ${titolo}`);
+  /* La scritta sotto il tasto e' stata tolta il 05/12/2026: appesantiva una
+     scheda che deve invitare a guardare. L'informazione non e' sparita, si e'
+     spostata dove non da' fastidio: chi naviga con un lettore di schermo la
+     sente, e chi passa il mouse sopra la legge. Il comportamento non cambia:
+     prima del clic con YouTube non parla nessuno. */
+  facciata.setAttribute('aria-label',
+    `Guarda: ${titolo}. Il video viene caricato da ${dove}.`);
+  facciata.title = `Il video viene caricato da ${dove}`;
   if (v.poster) facciata.style.backgroundImage = `url("${v.poster}")`;
-  facciata.innerHTML =
-    `<span class="video__play" aria-hidden="true">▶</span>` +
-    `<span class="video__avviso">Guardandolo, il video viene caricato da ` +
-    `${v.tipo === 'vimeo' ? 'Vimeo' : 'YouTube'}</span>`;
+  facciata.innerHTML = `<span class="video__play" aria-hidden="true">▶</span>`;
   facciata.addEventListener('click', () => {
     const f = el('iframe', 'video');
     f.src = url;
@@ -428,7 +437,10 @@ function sezioneVoci(d) {
       `<div class="pillola__testo">` +
       // la durata di un video ancora da girare non si conosce: se manca,
       // resta la sola etichetta invece di un trattino appeso nel vuoto
-      `<span class="pillola__durata">${esc(etichetta)}${p.durata ? ' · ' + esc(p.durata) : ''}</span>` +
+      // etichetta e durata, separate dal puntino solo se ci sono tutte e due:
+      // senza etichetta resterebbe un « · 10:37 » appeso nel vuoto
+      `<span class="pillola__durata">` +
+      `${[etichetta, p.durata].filter(Boolean).map(esc).join(' · ')}</span>` +
       `<h4>${esc(p.titolo)}</h4>` +
       (descrizione ? `<p class="pillola__chi">${esc(descrizione)}</p>` : '') +
       (p.video ? '' : `<span class="pillola__stato">in lavorazione</span>`) +
@@ -457,13 +469,20 @@ function sezioneVoci(d) {
   };
 
   // Apre il documentario: è il lavoro nostro, ed è quello che la sezione
-  // promette nel sommario. L'etichetta si scrive nel JSON: è l'unica scheda
-  // che non è una pillola, e come chiamarla è una scelta editoriale.
-  griglia.append(scheda(d.documentario, d.documentario.etichetta || 'documentario',
+  // promette nel sommario. L'etichetta si scrive nel JSON ed è una scelta
+  // editoriale: lasciandola vuota resta la sola durata, che è come sta
+  // adesso (il titolo dice già che cos'è, scriverci sopra «documentario»
+  // era ripetersi).
+  griglia.append(scheda(d.documentario, d.documentario.etichetta || '',
     ' pillola--grande', d.documentario.descrizione));
 
-  // Poi le inchieste uscite sui giornali.
-  (d.articoli || []).forEach((a) => griglia.append(schedaArticolo(a)));
+  // Poi le inchieste uscite sui giornali, staccate da un titoletto: il film
+  // e' roba nostra, questi sono pezzi usciti altrove, e senza una riga in
+  // mezzo sembravano tutti la stessa cosa.
+  if ((d.articoli || []).length) {
+    griglia.append(el('h3', 'voci__stacco', esc(d.meta.inchieste || 'Inchieste')));
+    d.articoli.forEach((a) => griglia.append(schedaArticolo(a)));
+  }
   // dal 06/11/2026 l'elenco è vuoto: niente video brevi in pagina. Il codice
   // resta, così tornare indietro è questione di riempire il JSON.
   (d.pillole || []).forEach((p) => {
@@ -759,12 +778,13 @@ function sezionePlaceholder(id, meta) {
   leggiLinguaSalvata();
 
   try {
-    const [carte, sondaggio, decreto, voci, preambolo] = await Promise.all([
+    // preambolo.json non si scarica piu' qui: da quando «Il filo nero» non
+    // apre piu' il capitolo, in questa pagina non serve a niente. Lo legge
+    // preambolo.html per conto suo.
+    const [carte, sondaggio, decreto, voci] = await Promise.all([
       carica('carte'), carica('sondaggio'), carica('decreto'), carica('voci'),
-      carica('preambolo'),
     ]);
     stato.carte = carte;
-    stato.preambolo = preambolo;
     carte.forEach((c) => stato.perNumero.set(c.n, c));
 
     sezioneSondaggio(sondaggio);

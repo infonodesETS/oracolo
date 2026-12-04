@@ -35,8 +35,9 @@
     }
   },
   "preambolo": {
+    "_nota": "05/12/2026: «Il filo nero» non apre piu' il capitolo in homepage. Il testo resta per intero su preambolo.html, che legge data/preambolo.json per conto suo. Per rimetterlo in homepage si riscrive qui \"da\": \"preambolo.json\" e si rimette in js/oracolo.js la chiamata a preamboloEsteso().",
     "titolo": "Preambolo",
-    "da": "preambolo.json",
+    "da": null,
     "pagina": "preambolo.html"
   },
   "capi": [
