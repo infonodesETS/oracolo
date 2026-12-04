@@ -1,12 +1,12 @@
 {
   "_nota": "GENERATO AUTOMATICAMENTE da scripts/prepara_sondaggio.py — non modificare a mano: le modifiche vengono sovrascritte. I testi dei blocchi ('testo') sono gli unici campi da riscrivere a mano, e vanno prima passati per testi/2-sondaggio-e-ricerca.md.",
-  "placeholder": true,
+  "placeholder": false,
   "meta": {
     "occhiello": "Sondaggio e ricerca",
     "titolo": "Un orizzonte nero",
     "sommario": "Abbiamo chiesto a chi fa giornalismo e attivismo che cosa significa, oggi, fare informazione libera e opposizione in Italia. Che cosa temono per il presente e per il futuro, di che cosa avrebbero bisogno, quali strategie hanno in mente per non soccombere alla crescente repressione e alla censura.",
     "rispondenti": 92,
-    "periodo": "questionario ancora aperto"
+    "periodo": "risposte raccolte da febbraio a settembre 2026"
   },
   "sezioni": [
     {
@@ -17,31 +17,10 @@
       "testo": "Chi sono le persone che hanno risposto: dove stanno, che cosa fanno, di che cosa si occupano.",
       "blocchi": [
         {
-          "id": "rispondenti",
-          "carta": 21,
-          "titolo": "Il questionario è ancora aperto",
-          "testo": "Sono le risposte di chi fa informazione e attivismo in Italia, raccolte in maniera anonima per indirizzare il nostro lavoro. Il questionario è ancora aperto: se hai 5 minuti di tempo da dedicarci e non lo hai ancora fatto, compilalo anche tu.",
-          "grafico": {
-            "tipo": "quota",
-            "valore": 92,
-            "suffisso": "",
-            "etichetta": "persone hanno risposto"
-          },
-          "soloInPagina": true,
-          "apertura": true,
-          "azioni": [
-            {
-              "testo": "Contribuisci anche tu rispondendo al questionario",
-              "dove": "https://cryptpad.fr/form/#/2/form/view/-HTFGOS99Ypx60dLwGamZDBSC230lIXELzEpuxomH3M/",
-              "esterno": true
-            }
-          ]
-        },
-        {
           "id": "attivita",
           "carta": 8,
           "titolo": "Chi ha risposto",
-          "testo": "TESTO DA SCRIVERE — vedi testi/2-sondaggio-e-ricerca.md",
+          "testo": "",
           "grafico": {
             "tipo": "barre",
             "unita": "persone su 92",
@@ -67,7 +46,7 @@
           "id": "eta",
           "carta": 16,
           "titolo": "Quanti anni hanno",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre",
             "unita": "persone su 92",
@@ -95,7 +74,7 @@
           "id": "genere",
           "carta": 6,
           "titolo": "Genere",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre",
             "unita": "persone su 92",
@@ -124,7 +103,7 @@
           "id": "minoranza",
           "carta": 14,
           "titolo": "Appartenenza a una minoranza",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre",
             "unita": "persone su 92",
@@ -149,7 +128,7 @@
           "id": "province",
           "carta": 21,
           "titolo": "Da dove rispondono",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "le 10 province più rappresentate su 43 in tutto",
@@ -201,7 +180,7 @@
           "id": "giornalismo",
           "carta": 8,
           "titolo": "Che giornalismo fanno",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte di chi si definisce giornalista",
@@ -238,7 +217,7 @@
           "id": "attivismo",
           "carta": 6,
           "titolo": "Che attivismo fanno",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte di chi si definisce attivista",
@@ -279,7 +258,7 @@
           "id": "ambiti",
           "carta": 19,
           "titolo": "Di cosa si occupano",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte · si poteva indicarne più di uno",
@@ -360,7 +339,7 @@
           "id": "tre-pericoli",
           "carta": 16,
           "titolo": "I tre principali pericoli percepiti oggi dal mondo dell'informazione e da quello dell'attivismo",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-doppie",
             "suffisso": "%",
@@ -412,7 +391,7 @@
           "id": "rischi",
           "carta": 2,
           "titolo": "Dove vedono il rischio",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte su 92 · si poteva indicarne più di uno",
@@ -454,7 +433,7 @@
           "id": "confronto-rischi",
           "carta": 12,
           "titolo": "Chi teme la cella e chi teme il tribunale",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "confronto",
             "suffisso": "%",
@@ -526,7 +505,7 @@
           "id": "familiarita",
           "carta": 18,
           "titolo": "Quanto conoscono i DDL sicurezza",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "persone su 92",
@@ -554,7 +533,7 @@
           "id": "piazza",
           "carta": 21,
           "titolo": "La misura che pesa su quasi tutti",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "quota",
             "unita": "rispondenti su 92",
@@ -567,7 +546,7 @@
           "id": "provvedimenti",
           "carta": 4,
           "titolo": "Quali norme peseranno di più",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte su 92 · si poteva indicarne più di una",
@@ -636,7 +615,7 @@
           "id": "scenari",
           "carta": 13,
           "titolo": "Gli scenari che spaventano di più",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte su 92 · si poteva indicarne più di uno",
@@ -701,7 +680,7 @@
           "id": "confronto-scenari",
           "carta": 3,
           "titolo": "Due modi diversi di temere il futuro",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "confronto",
             "suffisso": "%",
@@ -841,14 +820,13 @@
       "id": "strategie",
       "numero": "3",
       "titolo": "Strategie di resistenza",
-      "inPagina": false,
       "testo": "Di che cosa avrebbero bisogno, che cosa pensano si debba fare — nelle loro parole, senza opzioni precompilate — e che cosa sanno già fare.",
       "blocchi": [
         {
           "id": "bisogni",
           "carta": 16,
           "titolo": "Di cosa avrebbero bisogno",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte su 92 · si poteva indicarne più di uno",
@@ -898,7 +876,7 @@
           "id": "confronto-bisogni",
           "carta": 6,
           "titolo": "Chi ha bisogno di che cosa",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "confronto",
             "suffisso": "%",
@@ -992,7 +970,7 @@
           "id": "temi-strategie",
           "carta": 14,
           "titolo": "Che cosa serve, secondo chi c'è dentro",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "temi",
             "unita": "risposte su 92 che toccano il tema · una risposta può toccarne più di uno",
@@ -1282,13 +1260,14 @@
               "X": 23
             }
           },
-          "evidenza": true
+          "evidenza": true,
+          "primiInHome": 3
         },
         {
           "id": "offrono",
           "carta": 6,
           "titolo": "Cosa sanno già fare",
-          "testo": "TESTO DA SCRIVERE",
+          "testo": "",
           "grafico": {
             "tipo": "barre-orizzontali",
             "unita": "risposte su 92 · si poteva indicarne più di uno",

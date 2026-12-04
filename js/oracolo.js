@@ -132,9 +132,6 @@ function sezioneSondaggio(d) {
   // Le parti marcate `inPagina: false` si leggono solo nella pagina di tutti
   // i dati: qui resta il minimo che si scorre in una schermata.
   const inPagina = d.sezioni.filter((sez) => sez.inPagina !== false);
-  // Con una parte sola «Parte 2» non vuol dire niente: il numero serve a
-  // orientarsi fra più parti, e torna da solo se un domani ne rimettiamo.
-  const numerate = inPagina.length > 1;
   // Il tasto in fondo porta a tutti i numeri del sondaggio, non solo a quelli
   // della parte che si è appena letta.
   const domande = d.sezioni
@@ -142,28 +139,29 @@ function sezioneSondaggio(d) {
 
   // Un solo grafico per parte, quello che racconta la storia. Tutti gli altri
   // stanno nella pagina dei dati, che è anche quella da cui si stampa il PDF
-  // dei risultati completi.
+  // dei risultati completi. Niente «Parte N» qui: in home le fasce sono
+  // un assaggio, e i numeri delle parti servono solo dentro la pagina dei
+  // dati, dove le parti ci sono tutte.
   inPagina.forEach((sez) => {
     scrolly.append(el('div', 'sottosezione',
-      (numerate ? `<p class="sottosezione__numero">Parte ${esc(sez.numero)}</p>` : '') +
       `<h3 class="sottosezione__titolo">${esc(sez.titolo)}</h3>` +
       `<p class="sottosezione__testo">${esc(sez.testo)}</p>`));
 
-    scrolly.append(bloccoGrande(sez.blocchi.find((b) => b.evidenza) || sez.blocchi[0]));
+    scrolly.append(bloccoGrande(perLaHome(
+      sez.blocchi.find((b) => b.evidenza) || sez.blocchi[0])));
 
-    // Una parte può avere i suoi inviti al posto del solito rimando ai numeri.
-    // Con più parti in pagina ognuna manda al proprio pezzo; con una sola, il
-    // tasto e' la porta a tutti i dati e si apre dall'inizio.
-    const dove = numerate ? `dati.html#${esc(sez.id)}` : 'dati.html';
-    scrolly.append(sez.azioni
-      ? tastiAzioni(sez.azioni)
-      : el('p', 'sottosezione__vaia',
-          `<a class="btn btn--ghost" href="${dove}">` +
-          `Vedi tutte le risposte al sondaggio</a>` +
-          `<span>tutte le ${domande} domande del questionario, con i numeri ` +
-          `in tabella</span>`));
+    // Una parte può avere i suoi inviti; altrimenti non mette niente, perché
+    // il rimando ai numeri completi è uno solo e chiude il capitolo.
+    if (sez.azioni) scrolly.append(tastiAzioni(sez.azioni));
   });
   s.append(scrolly);
+
+  // Un tasto solo, in fondo a tutto: le fasce qui sopra sono un assaggio,
+  // e la porta ai numeri completi va aperta una volta sola.
+  s.append(el('p', 'sottosezione__vaia sottosezione__vaia--chiusura',
+    `<a class="btn btn--ghost" href="dati.html">Vedi tutte le risposte</a>` +
+    `<span>tutte le ${domande} domande del questionario, con i numeri ` +
+    `in tabella</span>`));
 
   osservaGrafici([...s.querySelectorAll('.blocco')]);
 }
@@ -178,17 +176,35 @@ function tastiAzioni(azioni) {
       `>${esc(a.testo)}</a>`).join(''));
 }
 
+/* La versione da homepage di un blocco. Se il blocco dice `primiInHome: N`,
+   del grafico si mostrano solo le prime N posizioni: una classifica di undici
+   voci, in anteprima, non si legge: si scorre. Nella pagina di tutti i dati
+   il grafico resta intero — qui si lavora su una copia, non sull'originale. */
+function perLaHome(b) {
+  const quante = b && b.primiInHome;
+  if (!quante || !b.grafico || !b.grafico.serie) return b;
+  const g = Object.assign({}, b.grafico, {
+    serie: b.grafico.serie.slice(0, quante),
+  });
+  // La nota «restano fuori N risposte» conta rispetto al grafico intero:
+  // sotto tre voci su undici direbbe una cosa falsa. Va con l'originale,
+  // nella pagina di tutti i dati.
+  delete g.senzaTema;
+  return Object.assign({}, b, { grafico: g });
+}
+
 function bloccoGrande(b, extra) {
   const alto = b.grafico.tipo === 'temi' || b.grafico.tipo === 'confronto' ||
     (b.grafico.serie && b.grafico.serie.length > 9);
   const blocco = el('div', 'blocco' + (alto ? ' blocco--largo' : '') +
     (extra ? ' ' + extra : ''));
-  const daScrivere = /^TESTO DA SCRIVERE/.test(b.testo);
+  // Un blocco senza commento mostra il solo titolo e il grafico: il numero
+  // parla da sé. Il segnaposto «testo da scrivere» non si stampa più in
+  // pagina — quando il testo arriverà comparirà da solo.
   blocco.append(
     el('div', 'blocco__testo',
       `<h4>${esc(b.titolo)}</h4>` +
-      `<p${daScrivere ? ' class="in-attesa"' : ''}>` +
-      `${esc(daScrivere ? 'testo da scrivere' : b.testo)}</p>`),
+      (b.testo ? `<p>${esc(b.testo)}</p>` : '')),
     el('div', 'blocco__figura'));
   blocco.querySelector('.blocco__figura').append(costruisciGrafico(b));
   return blocco;
@@ -335,22 +351,12 @@ function sezioneDecreto(d) {
   });
   s.append(lista);
 
-  // In coda agli articoli, non prima: si chiede di sottoscrivere un decreto
-  // dopo averlo fatto leggere, non prima. Ogni appello è un riquadro
-  // cliccabile per intero — la domanda fa da contesto, la riga verde da azione.
-  if (d.appelli && d.appelli.length) {
-    const coda = el('div', 'appelli');
-    d.appelli.forEach((a) => {
-      const n = el(a.dove ? 'a' : 'div',
-        'appello' + (a.dove ? '' : ' appello--scollegato'));
-      if (a.dove) n.href = a.dove;
-      n.innerHTML =
-        `<p class="appello__domanda">${esc(a.domanda)}</p>` +
-        `<p class="appello__azione">${esc(a.azione)}</p>` +
-        (a.dove ? '' : `<p class="appello__manca">collegamento ancora da definire</p>`);
-      coda.append(n);
-    });
-    s.append(coda);
+  // In coda agli articoli, non prima: si chiede di far girare un decreto
+  // dopo averlo fatto leggere. Il blocco è lo stesso di decreto.html e sta
+  // in js/condividi.js, così le due pagine non divergono.
+  if (window.bloccoCondividi) {
+    const c = window.bloccoCondividi(d.condividi);
+    if (c) s.append(c);
   }
 }
 
@@ -431,8 +437,9 @@ function sezioneVoci(d) {
   };
 
   /* Gli articoli gia' pubblicati altrove: non hanno un lettore video ma
-     un'immagine e un link che porta al pezzo. Stanno per primi perche' sono
-     l'unica cosa di questo capitolo che si puo' gia' leggere. */
+     un'immagine e un link che porta al pezzo. Fino al 04/12/2026 stavano
+     per primi, perche' il documentario era un segnaposto ed erano l'unica
+     cosa guardabile del capitolo: ora che il film c'e', apre lui. */
   const schedaArticolo = (a) => {
     const c = el('a', 'pillola pillola--articolo pillola--pronta');
     c.href = a.link;
@@ -449,12 +456,14 @@ function sezioneVoci(d) {
     return c;
   };
 
-  (d.articoli || []).forEach((a) => griglia.append(schedaArticolo(a)));
-
-  // l'etichetta del documentario si scrive nel JSON: è l'unica scheda che
-  // non è una pillola, e come chiamarla è una scelta editoriale
+  // Apre il documentario: è il lavoro nostro, ed è quello che la sezione
+  // promette nel sommario. L'etichetta si scrive nel JSON: è l'unica scheda
+  // che non è una pillola, e come chiamarla è una scelta editoriale.
   griglia.append(scheda(d.documentario, d.documentario.etichetta || 'documentario',
     ' pillola--grande', d.documentario.descrizione));
+
+  // Poi le inchieste uscite sui giornali.
+  (d.articoli || []).forEach((a) => griglia.append(schedaArticolo(a)));
   // dal 06/11/2026 l'elenco è vuoto: niente video brevi in pagina. Il codice
   // resta, così tornare indietro è questione di riempire il JSON.
   (d.pillole || []).forEach((p) => {

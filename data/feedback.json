@@ -11,18 +11,20 @@
 
   "email": "comunicazione@infonodes.org",
 
+  "_nota_apertura": "04/12/2026: la pagina è uscita dalla consultazione riservata ed è diventata pubblica (tolto il noindex in decreto.html). Il riquadro qui sotto non si rivolge più alle sole organizzazioni partner e non ha più una scadenza: i commenti restano aperti. Il testo precedente, rivolto ai partner, è nella storia del repository.",
+
   "invito": {
-    "titolo": "Questo testo è in consultazione",
+    "titolo": "Che cos'è questo testo",
     "paragrafi": [
-      "Quella che segue è una bozza del Decreto che vorremmo vedere in Parlamento: otto articoli per difendere la sicurezza di giornalisti e giornaliste, attivisti e attiviste e, in generale, di tutta la collettività. Prima di finalizzarla ci piacerebbe raccogliere un vostro feedback. Vi chiediamo, se ne avete voglia e tempo, di leggerla con occhio critico, prima che diventi un testo pubblico (immaginiamo a dicembre di quest'anno).",
-      "Oltre al contenuto, se ne condividete spirito e contenuto, ci farebbe piacere anche ricevere suggerimenti su come poterlo comunicare e utilizzare, magari in vista delle prossime elezioni. Non siamo proprio i migliori del mondo su questo punto :)",
-      "Alla fine del documento, troverete un pulsante per inviare commenti, idee, proposte."
+      "Questo è il Decreto che vorremmo vedere in Parlamento: dieci articoli per difendere la sicurezza di giornalisti e giornaliste, attivisti e attiviste e, in generale, di tutta la collettività. Non è satira. È scritto nella forma in cui si scrivono le leggi, e ogni premessa richiama fatti, sentenze e norme che si possono verificare.",
+      "È nato da una nostra ricerca, è stato riletto, commentato e corretto da altre organizzazioni che ci hanno mandato i loro rilievi, e adesso è pubblico. Resta però un testo aperto: se vuoi suggerirci una correzione o un'idea su come usarlo, in fondo alla pagina c'è un pulsante per dircelo.",
+      "Chi vuole può scaricarlo in PDF, mandarlo per email o farlo girare: i tre pulsanti sono in coda agli articoli."
     ],
     "_nota_elenco": "L'elenco «Che cosa ci e' utile sapere» e' stato tolto il 12/10/2026: parlava di commenti articolo per articolo, che non si raccolgono piu'. Se servisse di nuovo, basta rimettere qui la chiave 'cosa_ci_serve' con le sue voci.",
     "dopo": [
-      "Ultima cosa fondamentale: non ci interessa sapere se ritieni un articolo utopico, impossibile, troppo bello anche solo da pensare. Noi puntiamo al massimo, senza compromessi. Quelli li faranno altri, dopo, almeno speriamo."
+      "Ultima cosa fondamentale: non ci interessa sapere se ritieni un articolo utopico, impossibile, troppo bello anche solo da pensare. Noi puntiamo al massimo, senza compromessi. Quelli li faranno altri, dopo... o almeno speriamo."
     ],
-    "scadenza": "Commenti aperti fino al 30 ottobre 2026"
+    "scadenza": "I commenti restano aperti"
   },
 
   "chiusura": {

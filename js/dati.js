@@ -80,11 +80,10 @@ function preparaStampa() {
       sez.blocchi.filter((b) => !b.soloInPagina).forEach((b) => {
         const art = el('article', 'scheda-dato');
         art.id = b.id;
-        const daScrivere = /^TESTO DA SCRIVERE/.test(b.testo);
+        // Senza commento si mostrano titolo e grafico, niente segnaposto.
         art.append(el('div', 'scheda-dato__testo',
           `<h3>${esc(b.titolo)}</h3>` +
-          `<p${daScrivere ? ' class="in-attesa"' : ''}>` +
-          `${esc(daScrivere ? 'testo da scrivere' : b.testo)}</p>` +
+          (b.testo ? `<p>${esc(b.testo)}</p>` : '') +
           `<p class="scheda-dato__ancora"><a href="#${esc(b.id)}">` +
           `collegamento diretto a questa domanda</a></p>`));
         art.append(costruisciGrafico(b, { tabellaSempre: true }));

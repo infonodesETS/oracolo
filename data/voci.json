@@ -1,6 +1,6 @@
 {
-  "_nota": "PARZIALE. Reali: i due articoli di Domani. Il documentario e' un segnaposto: con 'video': null la scheda resta tratteggiata con la scritta 'in lavorazione'; per attivarla si mette un oggetto {\"tipo\":\"file\",\"src\":\"assets/video/....mp4\",\"poster\":\"assets/video/....jpg\"} se il video lo ospitiamo noi, oppure {\"tipo\":\"youtube\",\"id\":\"...\"} / {\"tipo\":\"vimeo\",\"id\":\"...\"} per quelli esterni, che si caricano solo dopo un clic. Le schede con 'link' sono articoli pubblicati altrove: aprono il pezzo in una scheda nuova e mostrano l'immagine indicata in 'cover'.",
-  "placeholder": true,
+  "_nota": "Il documentario e' su YouTube e si carica solo dopo un clic: finche' nessuno clicca, il browser non parla con Google. L'immagine che si vede prima del clic e' nostra, estratta dal file con \"materiali per stampa/copertina-documentario.py\". Per cambiarla si cambia il secondo in quello script. Le schede con 'link' sono articoli pubblicati altrove: aprono il pezzo in una scheda nuova e mostrano l'immagine in 'cover'. Se un giorno il video lo ospitassimo noi, al posto del blocco 'video' va {\"tipo\":\"file\",\"src\":\"assets/video/....mp4\",\"poster\":\"...\"}.",
+  "placeholder": false,
   "meta": {
     "occhiello": "Voci di resistenza",
     "titolo": "Chi ha già pagato il prezzo",
@@ -8,9 +8,13 @@
   },
   "documentario": {
     "etichetta": "documentario completo",
-    "titolo": "Sorvegliare, silenziare, punire. Il giornalismo nell'era della repressione",
-    "durata": "",
-    "video": null,
+    "titolo": "Il potere che silenzia",
+    "durata": "10:37",
+    "video": {
+      "tipo": "youtube",
+      "id": "lykCOrTMr8A",
+      "poster": "assets/voci/documentario-copertina.webp"
+    },
     "descrizione": "Le testimonianze dirette di chi ha subito censura e sorveglianza."
   },
   "pillole": [],

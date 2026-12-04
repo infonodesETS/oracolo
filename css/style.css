@@ -917,51 +917,70 @@ a { color: inherit; }
 .chiusura--carta .btn { border-color: var(--verde-carta); background: var(--verde-carta); color: var(--carta); }
 .chiusura--carta .btn:hover { background: transparent; color: var(--verde-carta); }
 
-/* ---- i due appelli, in coda agli articoli ---- */
-.appelli {
-  display: grid; gap: 1.2rem;
-  grid-template-columns: 1fr 1fr;
+/* ---- far girare il decreto: PDF, email, condivisione ----
+   Stesso blocco in fondo alla sezione III della home e a decreto.html.
+   Le tre voci sono riquadri grandi quanto basta per il pollice: su un
+   telefono si condivide piu' che su un computer. */
+.condividi {
   max-width: var(--largo);
   margin: 3rem auto 0;
   padding: 2.5rem clamp(1.5rem, 4vw, 3rem) 0;
   border-top: 3px double var(--scuro);
 }
-@media (max-width: 780px) { .appelli { grid-template-columns: 1fr; } }
-.appello {
-  display: grid; align-content: space-between; gap: 1.2rem;
-  padding: 1.4rem 1.5rem;
-  border: 2px solid var(--verde-carta);
-  text-decoration: none; color: inherit;
-  transition: background .18s;
+.condividi__titolo {
+  font-family: var(--display); font-size: clamp(1.5rem, 1rem + 2vw, 2.1rem);
+  line-height: 1.05; margin: 0 0 .7rem;
 }
-a.appello:hover, a.appello:focus-visible {
-  background: var(--verde-carta); outline: none;
+.condividi__intro {
+  margin: 0 0 1.8rem; max-width: 58ch;
+  font-size: 1.02rem; line-height: 1.5; color: var(--scuro-2);
 }
-a.appello:hover .appello__domanda,
-a.appello:focus-visible .appello__domanda { color: var(--carta); }
-a.appello:hover .appello__azione,
-a.appello:focus-visible .appello__azione { color: var(--carta); }
+.condividi__voci {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 860px) { .condividi__voci { grid-template-columns: 1fr; } }
 
-.appello__domanda {
-  margin: 0; font-size: 1.02rem; line-height: 1.4;
-  font-family: var(--serif); font-weight: 600;
-  transition: color .18s;
+.condividi__voce {
+  position: relative;
+  display: block; width: 100%; text-align: left;
+  padding: 1.3rem 1.4rem;
+  border: 2px solid var(--verde-carta);
+  background: transparent; color: inherit;
+  font: inherit; text-decoration: none; cursor: pointer;
+  transition: background .18s, color .18s;
 }
-.appello__azione {
-  margin: 0;
+.condividi__voce:hover, .condividi__voce:focus-visible {
+  background: var(--verde-carta); color: var(--carta); outline: none;
+}
+.condividi__tasto { display: grid; gap: .55rem; }
+.condividi__eti {
   font-family: var(--mono); font-size: .8rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--verde-carta);
   transition: color .18s;
 }
-.appello__azione::after { content: ' →'; }
-/* finché non sa dove portare non finge di essere cliccabile */
-.appello--scollegato { border-style: dashed; opacity: .75; }
-.appello--scollegato .appello__azione::after { content: ''; }
-.appello__manca {
-  margin: 0;
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--scuro-3);
+.condividi__eti::after { content: ' →'; }
+.condividi__voce:hover .condividi__eti,
+.condividi__voce:focus-visible .condividi__eti { color: var(--carta); }
+.condividi__nota {
+  font-family: var(--serif); font-size: .92rem; line-height: 1.4;
+  color: var(--scuro-2); transition: color .18s;
 }
+.condividi__voce:hover .condividi__nota,
+.condividi__voce:focus-visible .condividi__nota { color: var(--carta); }
+
+/* «Link copiato»: copre la voce per un paio di secondi, cosi' si vede
+   che e' successo qualcosa anche senza spostare lo sguardo. */
+.condividi__fatto {
+  position: absolute; inset: 0;
+  display: grid; place-content: center;
+  background: var(--verde-carta); color: var(--carta);
+  font-family: var(--mono); font-size: .82rem; letter-spacing: .12em;
+  text-transform: uppercase; text-align: center; padding: 0 1rem;
+  line-height: 1.4; overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+.condividi__voce--fatto .condividi__fatto { opacity: 1; }
 
 /* premesse: preambolo e «visto e considerato» */
 .premesse {

@@ -9,19 +9,31 @@
     "sommario": "Da troppi anni «sicurezza» è la parola magica con cui si approvano leggi e decreti per restringere lo spazio del dissenso. Abbiamo quindi deciso di prendere quella stessa parola e ridarle senso. Trovate di seguito dieci articoli di legge per proteggere chi informa e chi protesta, invece di punirlo. Non è satira. È un elenco di cose che si potrebbero fare domani mattina, se solo si volesse creare davvero maggiore sicurezza.",
     "avvertenza": "Questo decreto non esiste e non è mai stato depositato in Parlamento. È un documento di immaginazione politica prodotto da info.nodes. Nulla vieta però di portarcelo in Parlamento, per riscrivere il futuro di questo Paese."
   },
-  "_nota_appelli": "Finché 'dove' è null il pulsante compare ma non porta da nessuna parte, e sotto si legge «collegamento ancora da definire». Per attivarli servono un indirizzo email (primo) e l'URL del modulo (secondo).",
-  "appelli": [
-    {
-      "domanda": "Sei un eletto o un'eletta e vuoi portare il nostro Decreto Sicurezza in Parlamento?",
-      "azione": "Scrivici",
-      "dove": null
+  "_nota_condividi": "Dal 04/12/2026 al posto dei due appelli (parlamentari / organizzazioni, mai collegati a nulla: restano nella storia del repository) ci sono tre modi per far girare il decreto. Il PDF lo produce 'materiali per stampa/genera-decreto-pdf.py' leggendo questo stesso file: va rigenerato ogni volta che cambiano gli articoli, altrimenti chi lo scarica legge una versione vecchia. Nel corpo della mail '{link}' viene sostituito con l'indirizzo della pagina.",
+  "condividi": {
+    "titolo": "Fallo girare",
+    "testo": "Un decreto che resta su una pagina non è un decreto, è un'opinione. Qui sotto tre modi per portarlo altrove: nelle mani di chi potrebbe depositarlo, nella posta di chi deve leggerlo, nelle chat dove si decide che cosa conta.",
+    "pagina": "https://dissenso.infonodes.org/decreto.html",
+    "pdf": "assets/decreto/DDL-Vera-Sicurezza.pdf",
+    "etichette": {
+      "pdf": "Scarica il PDF",
+      "email": "Mandalo per email",
+      "social": "Condividi il link"
     },
-    {
-      "domanda": "La tua testata o organizzazione vuole sottoscrivere il nostro Decreto Sicurezza?",
-      "azione": "Compila questo modulo",
-      "dove": null
+    "note": {
+      "pdf": "Dieci articoli impaginati come in Gazzetta Ufficiale, pronti da stampare",
+      "email": "Apre il tuo programma di posta con il messaggio già scritto",
+      "social": "Sul telefono apre le app che hai; sul computer copia il link"
+    },
+    "email": {
+      "oggetto": "Un decreto sulla sicurezza, scritto al contrario",
+      "corpo": "Ciao,\n\nti giro il «DDL Vera Sicurezza»: dieci articoli di legge scritti da info.nodes per proteggere chi informa e chi protesta, invece di punirlo. Non è satira, ed è scritto nella forma di un decreto vero.\n\nIl testo integrale è qui:\n{link}\n\nDalla stessa pagina si può mandare un commento.\n"
+    },
+    "social": {
+      "titolo": "DDL Vera Sicurezza — Oracolo del Dissenso",
+      "testo": "Dieci articoli di legge per proteggere chi informa e chi protesta, invece di punirlo. Un decreto che non esiste, scritto perché potrebbe."
     }
-  ],
+  },
   "preambolo": {
     "titolo": "Preambolo",
     "da": "preambolo.json",

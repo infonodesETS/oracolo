@@ -179,12 +179,6 @@ function chiusura(f) {
         encodeURIComponent('Commenti al DDL Vera Sicurezza')
       }">${esc(f.email)}</a>, anche allegando un documento.`));
   }
-  const stampa = el('button', 'btn btn--ghost stampa', 'Stampa o salva in PDF');
-  stampa.type = 'button';
-  stampa.addEventListener('click', () => print());
-  const riga = el('p', 'consultazione__stampa');
-  riga.append(stampa);
-  box.append(riga);
   return box;
 }
 
@@ -208,6 +202,12 @@ function chiusura(f) {
     if (inv) c.append(inv);
     c.append(indice(d));
     c.append(articoli(d));
+    // Prima i tre modi per farlo girare, poi il riquadro dei commenti: chi
+    // arriva in fondo di solito vuole passarlo a qualcuno, non scrivere.
+    if (window.bloccoCondividi) {
+      const cond = window.bloccoCondividi(d.condividi);
+      if (cond) c.append(cond);
+    }
     c.append(chiusura(f));
   } catch (err) {
     console.error(err);

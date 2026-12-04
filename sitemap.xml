@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Elenco delle pagine pubbliche, per i motori di ricerca.
+     grazie.html resta fuori apposta. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://dissenso.infonodes.org/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dissenso.infonodes.org/decreto.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dissenso.infonodes.org/dati.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dissenso.infonodes.org/preambolo.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dissenso.infonodes.org/acquista.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>

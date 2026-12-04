@@ -1,4 +1,9 @@
-# Bozza di lavoro. Chi ha il link entra, i motori di ricerca no.
-# Da togliere alla pubblicazione vera, prevista per fine settembre 2026.
+# 04/12/2026: il sito e' pubblico e indicizzabile. Prima era tutto chiuso
+# (Disallow: /) perche' era una bozza di lavoro.
+# Resta fuori soltanto grazie.html, la pagina di ringraziamento dopo
+# l'acquisto: non ha senso che compaia nei risultati di ricerca.
 User-agent: *
-Disallow: /
+Disallow: /grazie.html
+Allow: /
+
+Sitemap: https://dissenso.infonodes.org/sitemap.xml
