@@ -183,20 +183,30 @@ function sezioneSondaggio(d) {
         `<p class="sottosezione__testo">${esc(b.titolo)}</p>`),
       el('div', 'blocco__figura'));
     blocco.querySelector('.blocco__figura').append(costruisciGrafico(b));
+
+    /* La legenda «giornalisti / attivisti» nasce attaccata sopra le barre:
+       li' stava a un passo dal grafico e sembrava una sua riga. Qui la si
+       sposta sotto il sottotitolo, nella colonna di sinistra, che era anche
+       la piu' corta delle due. Si muove solo in home: nella pagina di tutti
+       i dati il grafico resta come l'ha costruito js/grafici.js. */
+    const legenda = blocco.querySelector('.temi__legenda');
+    if (legenda) blocco.querySelector('.blocco__testo').append(legenda);
+
     scrolly.append(blocco);
 
     // Una parte può avere i suoi inviti; altrimenti non mette niente, perché
     // il rimando ai numeri completi è uno solo e chiude il capitolo.
     if (sez.azioni) scrolly.append(tastiAzioni(sez.azioni));
   });
-  s.append(scrolly);
-
   // Un tasto solo, in fondo a tutto: le fasce qui sopra sono un assaggio,
-  // e la porta ai numeri completi va aperta una volta sola.
-  s.append(el('p', 'sottosezione__vaia sottosezione__vaia--chiusura',
+  // e la porta ai numeri completi va aperta una volta sola. Sta DENTRO allo
+  // scrollytelling, non appeso alla sezione: cosi' comincia dalla stessa
+  // riga verticale del titolo del grafico invece di sporgere a sinistra.
+  scrolly.append(el('p', 'sottosezione__vaia sottosezione__vaia--chiusura',
     `<a class="btn btn--ghost" href="dati.html">Vedi tutte le risposte</a>` +
     `<span>tutte le ${domande} domande del questionario, con i numeri ` +
     `in tabella</span>`));
+  s.append(scrolly);
 
   osservaGrafici([...s.querySelectorAll('.blocco')]);
 }
@@ -468,14 +478,15 @@ function sezioneVoci(d) {
   const scheda = (p, etichetta, classi, descrizione) => {
     const c = el('article', 'pillola' + classi + (p.video ? ' pillola--pronta' : ''));
     if (p.video) c.append(lettoreVideo(p.video, p.titolo));
+    const rigaSopra = [etichetta, p.durata].filter(Boolean).map(esc).join(' · ');
     c.insertAdjacentHTML('beforeend',
       `<div class="pillola__testo">` +
       // la durata di un video ancora da girare non si conosce: se manca,
       // resta la sola etichetta invece di un trattino appeso nel vuoto
-      // etichetta e durata, separate dal puntino solo se ci sono tutte e due:
-      // senza etichetta resterebbe un « · 10:37 » appeso nel vuoto
-      `<span class="pillola__durata">` +
-      `${[etichetta, p.durata].filter(Boolean).map(esc).join(' · ')}</span>` +
+      // Etichetta e durata, separate dal puntino solo se ci sono tutte e
+      // due. Se mancano entrambe non si stampa nemmeno la riga vuota, che
+      // lascerebbe uno spazio sopra al titolo senza motivo.
+      (rigaSopra ? `<span class="pillola__durata">${rigaSopra}</span>` : '') +
       `<h4>${esc(p.titolo)}</h4>` +
       (descrizione ? `<p class="pillola__chi">${esc(descrizione)}</p>` : '') +
       (p.video ? '' : `<span class="pillola__stato">in lavorazione</span>`) +

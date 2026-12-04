@@ -1,5 +1,5 @@
 {
-  "_nota": "Il documentario e' su YouTube e si carica solo dopo un clic: finche' nessuno clicca, il browser non parla con Google. L'immagine che si vede prima del clic e' nostra, estratta dal file con \"materiali per stampa/copertina-documentario.py\". Per cambiarla si cambia il secondo in quello script. Le schede con 'link' sono articoli pubblicati altrove: aprono il pezzo in una scheda nuova e mostrano l'immagine in 'cover'. Se un giorno il video lo ospitassimo noi, al posto del blocco 'video' va {\"tipo\":\"file\",\"src\":\"assets/video/....mp4\",\"poster\":\"...\"}.",
+  "_nota": "Il documentario e' su YouTube e si carica solo dopo un clic: finche' nessuno clicca, il browser non parla con Google. L'immagine che si vede prima del clic e' nostra, estratta dal file con \"materiali per stampa/copertina-documentario.py\". Per cambiarla si cambia il secondo in quello script. Etichetta e durata del documentario sono vuote apposta: sotto il video non compare piu' niente, il titolo basta. Riempiendole ricompaiono, separate da un puntino. Le schede con 'link' sono articoli pubblicati altrove: aprono il pezzo in una scheda nuova e mostrano l'immagine in 'cover'. Se un giorno il video lo ospitassimo noi, al posto del blocco 'video' va {\"tipo\":\"file\",\"src\":\"assets/video/....mp4\",\"poster\":\"...\"}.",
   "placeholder": false,
   "meta": {
     "occhiello": "Voci di resistenza",
@@ -10,7 +10,7 @@
   "documentario": {
     "etichetta": "",
     "titolo": "Il potere che silenzia",
-    "durata": "10:37",
+    "durata": "",
     "video": {
       "tipo": "youtube",
       "id": "lykCOrTMr8A",

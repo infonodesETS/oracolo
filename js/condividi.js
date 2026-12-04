@@ -1,12 +1,14 @@
 /* ============================================================
-   CONDIVIDI — i quattro modi per far girare il decreto
+   CONDIVIDI — i modi per far girare il decreto
    ============================================================
 
    Un blocco solo, usato sia dalla home (sezione III) sia dalla pagina
    decreto.html. Sta in un file a parte perché le due pagine hanno script
    diversi e questo pezzo deve essere identico in tutte e due.
 
-   I quattro pulsanti:
+   I pulsanti possibili. Quali compaiono lo decide data/decreto.json:
+   una voce senza la sua configurazione non viene costruita. Dal 06/12/2026
+   sul sito ce ne sono due, il PDF e il link; gli altri restano qui pronti.
      1. il PDF impaginato come un decreto, da scaricare e stampare;
      2. una mail già scritta, con il link dentro;
      3. la condivisione: sul telefono apre il menu di sistema (WhatsApp,
@@ -59,9 +61,13 @@
   }
 
   /* ---- 2. la mail ---- */
+  /* Come Instagram: compare solo se in data/decreto.json c'e' la sua
+     configurazione. Togliere un tasto dal sito non richiede di toccare il
+     codice, basta togliere le sue chiavi dal JSON. */
   function voceEmail(c) {
+    const m = c.email;
+    if (!m || !c.etichette.email) return null;
     const url = indirizzo(c);
-    const m = c.email || {};
     const corpo = (m.corpo || '').replace('{link}', url);
     const a = el('a', 'condividi__voce');
     a.href = 'mailto:?subject=' + encodeURIComponent(m.oggetto || '') +
@@ -223,10 +229,10 @@
     if (c.titolo) s.append(el('h3', 'condividi__titolo', c.titolo));
     if (c.testo) s.append(el('p', 'condividi__intro', c.testo));
     const griglia = el('div', 'condividi__voci');
-    griglia.append(voceScarica(c), voceEmail(c), voceCondividi(c));
-    // Instagram compare solo se in data/decreto.json ci sono le immagini
-    const ig = voceInstagram(c);
-    if (ig) griglia.append(ig);
+    // Ogni voce puo' rispondere null: compaiono solo quelle configurate.
+    [voceScarica(c), voceEmail(c), voceCondividi(c), voceInstagram(c)]
+      .filter(Boolean)
+      .forEach((voce) => griglia.append(voce));
     s.append(griglia);
     return s;
   }

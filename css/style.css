@@ -441,10 +441,20 @@ a { color: inherit; }
    ============================================================ */
 
 .capitolo { position: relative; padding: clamp(5rem, 12vh, 9rem) 0; }
-/* «Voci» sale verso i dati: fra il tasto «Vedi tutte le risposte» e il
-   titolo del capitolo nuovo c'erano quasi due schermate vuote. Il filo di
-   separazione resta, lo stacco lo fa quello. */
-#voci { padding-top: clamp(2.5rem, 6vh, 4.5rem); }
+
+/* Su schermo largo il vuoto fra una sezione e l'altra è dimezzato. Con i
+   valori di prima, due sezioni di fila mettevano in mezzo quasi due
+   schermate di nero: il respiro diventava attesa, e per capire che il sito
+   continuava bisognava scorrere al buio. A metà lo stacco si sente ancora,
+   e lo rinforza il filo di separazione in cima a ogni capitolo.
+   Sul telefono non si tocca: li' lo spazio è già proporzionato all'altezza
+   dello schermo, e dimezzarlo attaccherebbe i titoli fra loro. */
+@media (min-width: 761px) {
+  .domanda { padding: clamp(3rem, 7vh, 5.5rem) 0; }
+  .capitolo { padding: clamp(2.5rem, 6vh, 4.5rem) 0; }
+  /* l'Oracolo apre con le carte a ventaglio e ha bisogno del suo respiro */
+  #oracolo { padding-top: clamp(4rem, 9vh, 7rem); }
+}
 .capitolo--carta { background: var(--carta); color: var(--scuro); }
 .capitolo--scuro { border-top: 1px solid var(--l10); }
 
@@ -539,6 +549,10 @@ a { color: inherit; }
   margin: 0 0 .9rem;
 }
 .blocco--parte .sottosezione__testo { font-size: 1rem; line-height: 1.45; }
+/* La legenda «giornalisti / attivisti» non sta piu' appiccicata sopra le
+   barre ma sotto il sottotitolo, nella colonna di sinistra: le due colonne
+   si pareggiano in altezza e il grafico comincia dalle barre. */
+.blocco--parte .temi__legenda { margin: 1.5rem 0 0; }
 
 /* segnaposto sul fondo scuro: il grafico c'è, il commento no */
 .blocco__testo .in-attesa {
@@ -570,10 +584,13 @@ a { color: inherit; }
 }
 .blocco--apertura { min-height: 0; padding: 0; }
 
-/* Il tasto che chiude il capitolo dei dati: sotto non c'è piu' un'altra
+/* Il tasto che chiude il capitolo dei dati. Sotto non c'è piu' un'altra
    parte ma direttamente il capitolo seguente, che porta gia' il suo
-   margine. Lasciare anche questo faceva due schermate di nero in fila. */
-.sottosezione__vaia--chiusura { margin-bottom: 0; }
+   margine: lasciare anche questo faceva due schermate di nero in fila.
+   Dal 06/12/2026 sta dentro allo scrollytelling invece che appeso alla
+   sezione, cosi' parte dalla stessa riga verticale del titolo del grafico:
+   prima sporgeva a sinistra di tutto il resto. */
+.sottosezione__vaia--chiusura { margin-bottom: 0; padding-top: 2rem; }
 
 /* pulsante in coda a ogni parte */
 .sottosezione__vaia {
