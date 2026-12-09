@@ -13,7 +13,7 @@
     "durata": "",
     "video": {
       "tipo": "youtube",
-      "id": "lykCOrTMr8A",
+      "id": "3frUGaPIddg",
       "poster": "assets/voci/documentario-copertina.webp"
     },
     "descrizione": "Le testimonianze dirette di chi ha subito censura e sorveglianza."
@@ -37,5 +37,6 @@
       "carta": 8
     }
   ],
-  "_nota_pillole": "06/11/2026: il team ha deciso di togliere dal sito i video brevi (le 'pillole'), comprese le due testimonianze di Linda che erano online dal 5 novembre. I file sono stati tolti anche da assets/video/. Nella sezione restano le inchieste e il documentario. Se un domani si tornasse indietro, basta rimettere qui le schede: il codice le mostra ancora."
+  "_nota_video": "09/12/2026: il documentario e' stato ricaricato su YouTube con un nuovo indirizzo (https://youtu.be/3frUGaPIddg); il vecchio id era lykCOrTMr8A.",
+  "_nota_pillole":"06/11/2026: il team ha deciso di togliere dal sito i video brevi (le 'pillole'), comprese le due testimonianze di Linda che erano online dal 5 novembre. I file sono stati tolti anche da assets/video/. Nella sezione restano le inchieste e il documentario. Se un domani si tornasse indietro, basta rimettere qui le schede: il codice le mostra ancora."
 }

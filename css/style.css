@@ -494,7 +494,7 @@ a { color: inherit; }
 
 .scrolly {
   max-width: var(--largo);
-  margin: 4rem auto 0;
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
   padding-inline: clamp(1.5rem, 4vw, 3rem);
 }
 /* Un blocco = una domanda del sondaggio: testo a sinistra, grafico a destra.
@@ -553,6 +553,15 @@ a { color: inherit; }
    barre ma sotto il sottotitolo, nella colonna di sinistra: le due colonne
    si pareggiano in altezza e il grafico comincia dalle barre. */
 .blocco--parte .temi__legenda { margin: 1.5rem 0 0; }
+/* Il blocco della parte non si prende piu' una schermata intera: il tasto
+   dei dati completi sta dentro alla sua colonna destra, e sotto comincia
+   subito il capitolo seguente. L'altezza minima serviva a dare respiro a
+   sedici blocchi in fila; qui il blocco e' uno. */
+.blocco--parte {
+  min-height: 0;
+  padding: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  align-items: start;
+}
 
 /* segnaposto sul fondo scuro: il grafico c'è, il commento no */
 .blocco__testo .in-attesa {
@@ -587,16 +596,17 @@ a { color: inherit; }
 /* Il tasto che chiude il capitolo dei dati. Sotto non c'è piu' un'altra
    parte ma direttamente il capitolo seguente, che porta gia' il suo
    margine: lasciare anche questo faceva due schermate di nero in fila.
-   Dal 06/12/2026 sta dentro allo scrollytelling invece che appeso alla
-   sezione, cosi' parte dalla stessa riga verticale del titolo del grafico:
-   prima sporgeva a sinistra di tutto il resto.
-   Niente filo orizzontale sopra e niente stacco: il tasto non chiude un
-   discorso, continua quello del grafico — «eccone tre, le altre sono di
-   la'» — e una riga in mezzo lo faceva sembrare un'altra cosa. */
+   Dal 06/12/2026 sta dentro alla colonna del grafico, attaccato sotto alle
+   barre: niente filo orizzontale, niente stacco, niente riga tutta sua. Il
+   tasto non chiude un discorso, continua quello del grafico — «eccone tre,
+   le altre sono di la'» — e quello che c'era in mezzo lo faceva sembrare
+   un'altra cosa, oltre ad allungare lo scorrimento di mezza schermata. */
 .sottosezione__vaia--chiusura {
-  margin-bottom: 0;
+  margin: 1.1rem 0 0;
   padding-top: 0;
   border-top: 0;
+  gap: .5rem;
+  max-width: none;
 }
 
 /* pulsante in coda a ogni parte */

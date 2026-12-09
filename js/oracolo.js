@@ -198,14 +198,19 @@ function sezioneSondaggio(d) {
     // il rimando ai numeri completi è uno solo e chiude il capitolo.
     if (sez.azioni) scrolly.append(tastiAzioni(sez.azioni));
   });
-  // Un tasto solo, in fondo a tutto: le fasce qui sopra sono un assaggio,
-  // e la porta ai numeri completi va aperta una volta sola. Sta DENTRO allo
-  // scrollytelling, non appeso alla sezione: cosi' comincia dalla stessa
-  // riga verticale del titolo del grafico invece di sporgere a sinistra.
-  scrolly.append(el('p', 'sottosezione__vaia sottosezione__vaia--chiusura',
+  /* Un tasto solo, in fondo a tutto: le fasce qui sopra sono un assaggio, e
+     la porta ai numeri completi va aperta una volta sola.
+     Dal 06/12/2026 sta DENTRO alla colonna del grafico, attaccato alle
+     barre. Prima era una riga a parte sotto al blocco: fra il grafico e il
+     tasto passavano il fondo del blocco e l'inizio della riga nuova, cioe'
+     mezza schermata di nero per un tasto che e' la coda del grafico, non un
+     capitolo a se'. */
+  const vaia = el('p', 'sottosezione__vaia sottosezione__vaia--chiusura',
     `<a class="btn btn--ghost" href="dati.html">Vedi tutte le risposte</a>` +
     `<span>tutte le ${domande} domande del questionario, con i numeri ` +
-    `in tabella</span>`));
+    `in tabella</span>`);
+  const figure = scrolly.querySelectorAll('.blocco--parte .blocco__figura');
+  (figure.length ? figure[figure.length - 1] : scrolly).append(vaia);
   s.append(scrolly);
 
   osservaGrafici([...s.querySelectorAll('.blocco')]);
