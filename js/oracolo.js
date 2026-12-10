@@ -104,33 +104,43 @@ function ventaglio() {
    SEZIONE — sondaggio
    ============================================================ */
 
-/* Il «+» che apre il resto della visione, in apertura di sito.
-   Il blocco nel markup e' APERTO: se JavaScript non parte, o non parte in
-   tempo, il testo si legge lo stesso. E' questo codice a chiuderlo, e solo
-   dopo aver messo il tasto per riaprirlo: cosi' non si puo' arrivare a una
-   pagina con del testo nascosto e niente per tirarlo fuori. */
-function piuVisione() {
-  const oltre = document.getElementById('visione-oltre');
-  if (!oltre) return;
-
-  const tasto = el('button', 'btn btn--ghost visione__piu');
+/* Il tasto «+» che apre e chiude un blocco di testo.
+   Il blocco arriva APERTO: se JavaScript non parte, o non parte in tempo,
+   il testo si legge lo stesso. E' questo codice a chiuderlo, e solo dopo
+   aver messo il tasto per riaprirlo: cosi' non si puo' arrivare a una
+   pagina con del testo nascosto e niente per tirarlo fuori.
+   `blocco` deve avere gia' un id: e' quello che il tasto dichiara di
+   comandare, ed e' come i lettori di schermo capiscono che le due cose
+   sono la stessa. */
+function tastoPiu(blocco, etichette) {
+  const tasto = el('button', 'btn btn--ghost tasto-piu');
   tasto.type = 'button';
-  tasto.setAttribute('aria-controls', 'visione-oltre');
+  tasto.setAttribute('aria-controls', blocco.id);
 
   const mostra = (aperto) => {
-    oltre.hidden = !aperto;
+    blocco.hidden = !aperto;
     tasto.setAttribute('aria-expanded', String(aperto));
     // il segno fa da etichetta, quindi il lettore di schermo ha bisogno
     // di una frase vera al posto suo
-    tasto.setAttribute('aria-label',
-      aperto ? 'Chiudi il resto della nostra visione'
-             : 'Leggi il resto della nostra visione');
+    tasto.setAttribute('aria-label', aperto ? etichette.chiudi : etichette.apri);
     tasto.textContent = aperto ? '−' : '+';
   };
 
-  oltre.after(tasto);
   mostra(false);
-  tasto.addEventListener('click', () => mostra(oltre.hidden));
+  tasto.addEventListener('click', () => mostra(blocco.hidden));
+  return tasto;
+}
+
+/* Il «+» che apre il resto della visione, in apertura di sito. */
+function piuVisione() {
+  const oltre = document.getElementById('visione-oltre');
+  if (!oltre) return;
+  const tasto = tastoPiu(oltre, {
+    apri: 'Leggi il resto della nostra visione',
+    chiudi: 'Chiudi il resto della nostra visione',
+  });
+  tasto.classList.add('visione__piu');
+  oltre.after(tasto);
 }
 
 function sezioneSondaggio(d) {
@@ -372,15 +382,30 @@ function sezioneDecreto(d) {
       'Questi testi sono una prima stesura, in revisione con le redazioni della rete ' +
       'Civitates e con chi partecipa ai focus group. Apri un articolo per leggerlo.'));
   }
-  d.capi.forEach((capo) => {
+  /* 10/12/2026: i capi arrivano chiusi. Prima il decreto si apriva tutto
+     insieme — tre capi, ventidue articoli, ognuno con la sua carta — e per
+     arrivare in fondo alla pagina si scorreva per minuti. Ora di ogni capo
+     si legge il titolo, e gli articoli si aprono col «+», lo stesso tasto
+     che apre il resto della visione in apertura di sito. */
+  d.capi.forEach((capo, i) => {
     const c = el('section', 'capo');
-    c.append(el('header', 'capo__testata',
+    const testata = el('header', 'capo__testata',
+      `<div>` +
       `<p class="capo__numero">${esc(capo.numero)}</p>` +
-      `<h3 class="capo__titolo">${esc(capo.titolo)}</h3>`));
+      `<h3 class="capo__titolo">${esc(capo.titolo)}</h3>` +
+      `</div>`);
+    c.append(testata);
+
+    const corpo = el('div', 'capo__articoli');
+    corpo.id = `capo-${i + 1}-articoli`;
+    testata.append(tastoPiu(corpo, {
+      apri: `Apri gli articoli del ${capo.numero}: ${capo.titolo}`,
+      chiudi: `Chiudi gli articoli del ${capo.numero}: ${capo.titolo}`,
+    }));
 
     capo.articoli.forEach((a) => {
       const carta = stato.perNumero.get(a.carta);
-      c.append(el('article', 'articolo',
+      corpo.append(el('article', 'articolo',
         `<div>
            <p class="articolo__num">Art. ${a.n}</p>
            <h4 class="articolo__rubrica">${esc(a.rubrica)}</h4>
@@ -401,6 +426,7 @@ function sezioneDecreto(d) {
              </aside>`
           : '<span></span>')));
     });
+    c.append(corpo);
     lista.append(c);
   });
   s.append(lista);

@@ -202,15 +202,29 @@ a { color: inherit; }
   background: transparent; color: var(--verde-carta);
 }
 
-/* Il «+» che apre il resto della visione. E' un tasto fra gli altri — fondo
-   nero, cornice verde — ma quadrato, perche' dentro c'e' un segno solo e con
-   l'imbottitura normale sarebbe diventato un rettangolo lungo. */
-.visione__piu {
-  margin-top: 1.8rem;
+/* Il «+» che apre un blocco chiuso: il resto della visione in apertura di
+   sito, gli articoli di un capo nel decreto. E' un tasto fra gli altri —
+   fondo nero, cornice verde — ma quadrato, perche' dentro c'e' un segno
+   solo e con l'imbottitura normale sarebbe diventato un rettangolo lungo. */
+.tasto-piu {
   padding: 0;
   width: 2.9rem; height: 2.9rem;
   font-size: 1.25rem; line-height: 1;
   display: grid; place-items: center;
+  flex: none;
+}
+.visione__piu { margin-top: 1.8rem; }
+/* Sul fondo chiaro del decreto i tasti diventano pieni (vedi .capitolo--carta
+   .btn). Questo no: e' un segno in mezzo al testo, non un invito, e un
+   quadrato verde pieno accanto a ogni titolo di capo pesava come un semaforo. */
+.capitolo--carta .tasto-piu {
+  background: transparent;
+  color: var(--verde-carta);
+  border-color: var(--verde-carta);
+}
+.capitolo--carta .tasto-piu:hover {
+  background: var(--verde-carta);
+  color: var(--carta);
 }
 .visione__oltre > p:first-child { margin-top: 0; }
 
@@ -1104,11 +1118,18 @@ a { color: inherit; }
   padding-top: .6rem;
 }
 
-.capo { margin-top: 4rem; }
+/* Chiusi, i capi sono tre righe di titolo: lo stacco di quattro rem fra uno
+   e l'altro serviva quando in mezzo c'erano otto articoli. */
+.capo { margin-top: 2.6rem; }
 .capo__testata {
   border-top: 3px double var(--scuro);
   padding-top: 1.4rem; margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.2rem;
 }
+/* il primo articolo porta gia' la sua riga sopra: senza questo, fra il
+   titolo del capo e il primo articolo restava un vuoto da capo aperto */
+.capo__articoli > .articolo:first-child { padding-top: 1.2rem; }
 .capo__numero {
   font-family: var(--mono); font-size: .74rem; letter-spacing: .24em;
   text-transform: uppercase; color: var(--verde-carta); margin: 0 0 .5rem;

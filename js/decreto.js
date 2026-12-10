@@ -140,9 +140,15 @@ function articoli(d) {
   const lista = el('div', 'articoli ddl__articoli colonna');
   d.capi.forEach((capo) => {
     const c = el('section', 'capo');
+    // il numero e il titolo stanno in un contenitore loro anche qui, dove
+    // non c'e' nessun tasto «+»: la testata e' una riga in orizzontale e
+    // senza questo involucro il numero finirebbe da una parte e il titolo
+    // dall'altra. Le due pagine condividono il foglio di stile.
     c.append(el('header', 'capo__testata',
+      `<div>` +
       `<p class="capo__numero">${esc(capo.numero)}</p>` +
-      `<h2 class="capo__titolo">${esc(capo.titolo)}</h2>`));
+      `<h2 class="capo__titolo">${esc(capo.titolo)}</h2>` +
+      `</div>`));
 
     capo.articoli.forEach((a) => {
       const art = el('article', 'articolo articolo--intero');
